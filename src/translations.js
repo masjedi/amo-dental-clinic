@@ -45,6 +45,7 @@ export const translations = {
     ],
 
     ui: {
+      noServices: "Contact the clinic for information about current treatments.",
       whatsappUs: "WhatsApp Us",
       toggleTheme: "Toggle theme",
       toggleMenu: "Toggle menu",
@@ -347,6 +348,7 @@ export const translations = {
     ],
 
     ui: {
+      noServices: "برای معلومات درباره تداوی‌های موجود، با کلینیک تماس بگیرید.",
       whatsappUs: "واتساپ ما",
       toggleTheme: "تغییر حالت روشن و تیره",
       toggleMenu: "باز و بسته کردن منو",
@@ -603,6 +605,7 @@ export const translations = {
     ],
 
     ui: {
+      noServices: "د شته درملنو په اړه د معلوماتو لپاره له کلینیک سره اړیکه ونیسئ.",
       whatsappUs: "په واټساپ اړیکه",
       toggleTheme: "د رڼا او تیاره حالت بدلول",
       toggleMenu: "مینو پرانیستل او تړل",

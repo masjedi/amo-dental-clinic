@@ -23,11 +23,14 @@ import {
 import doctorImage from "./assets/images/doctor-image.png";
 import symbolLogo from "./assets/logo/sharifi_symbol.svg";
 import { translations } from "./translations";
+import { containedServiceImage, serviceIcons } from "./servicePresentation";
+import { useClinicTheme } from "./useClinicTheme";
 
 function Logo({
   compact = false,
   light = false,
   darkMode = false,
+  image = symbolLogo,
   title = "Sharifi",
   subtitle = "Dental Clinic",
   sizeClass = "h-12 w-12",
@@ -41,7 +44,7 @@ function Logo({
     <div className={`flex items-center gap-3 ${compact ? "" : "min-w-0"}`}>
       <div className={`flex shrink-0 items-center justify-center overflow-hidden ${sizeClass}`}>
         <img
-          src={symbolLogo}
+          src={image}
           alt=""
           className="h-full w-full object-contain"
           draggable="false"
@@ -132,33 +135,85 @@ function SectionHeading({
   );
 }
 
-export default function App() {
+function displayPhoneNumber(number) {
+  return number.replace(/^\+93\s?([0-9]{9})$/, "+93 $1");
+}
+
+export default function App({ hero, about, serviceCatalog, contact, branding, initialLanguage, onLanguageChange }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [serviceIndex, setServiceIndex] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [darkMode, setDarkMode] = useState(() => {
-    const savedTheme = window.localStorage.getItem("theme");
-    return savedTheme === "dark";
-  });
+  const [darkMode, setDarkMode] = useClinicTheme();
   const [language, setLanguage] = useState(() => {
-    return window.localStorage.getItem("language") || "en";
+    return initialLanguage ?? (globalThis.window?.localStorage.getItem("language") || "en");
   });
 
   const isRTL = language === "fa" || language === "ps";
   const t = translations[language] || translations.en;
 
-  const slides = t.slides;
-  const services = t.services;
-  const stats = t.stats;
-  const navLinks = t.navLinks;
+  const heroCopy = hero?.copy[t.meta.code];
+  const slides = useMemo(
+    () => hero
+      ? hero.slides.map((slide) => {
+          const copy = slide.copy[t.meta.code];
+          return { ...copy, id: slide.id, image: copy.image ?? slide.image };
+        })
+      : t.slides,
+    [hero, t],
+  );
+  const serviceCopy = serviceCatalog?.copy[t.meta.code];
+  const services = useMemo(
+    () => serviceCatalog
+      ? serviceCatalog.services.map((service) => ({
+          ...service.copy[t.meta.code],
+          id: service.id,
+          image: service.image,
+          icon: serviceIcons[service.icon] ?? serviceIcons.HeartPulse,
+          imageClassName: service.fit === "contain" ? containedServiceImage : undefined,
+        }))
+      : t.services,
+    [serviceCatalog, t],
+  );
+  const stats = heroCopy?.stats ?? t.stats;
+  const brandingCopy = branding?.copy[t.meta.code];
+  const navLabels = brandingCopy?.nav;
+  const navLinks = useMemo(
+    () => navLabels
+      ? t.navLinks.map((link) => ({ ...link, name: navLabels[link.href.slice(1)] }))
+      : t.navLinks,
+    [navLabels, t],
+  );
   const cardInfo = t.cardInfo;
-
-  const whatsappUrl = `https://wa.me/${cardInfo.whatsapp.replace(/\D/g, "")}`;
-  const developerWhatsappUrl = "https://wa.me/93730827253";
-  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-    cardInfo.email
-  )}`;
+  const clinicName = brandingCopy?.clinicName ?? cardInfo.clinicName;
+  const logo = {
+    image: branding?.logo,
+    title: brandingCopy?.wordmark ?? t.logo.title,
+    subtitle: brandingCopy ? brandingCopy.tagline : t.logo.subtitle,
+  };
+  const footerText = brandingCopy ? brandingCopy.footerText : t.sections.footerText;
+  const copyright = brandingCopy ? brandingCopy.copyright : t.ui.allRightsReserved;
+  const footerLinks = branding?.links ?? [{
+    id: "developer",
+    url: "https://wa.me/93730827253",
+    labels: { [t.meta.code]: t.ui.contactDeveloper },
+  }];
+  const aboutCopy = about?.copy[t.meta.code];
+  const doctorName = aboutCopy?.doctorName ?? cardInfo.doctorName;
+  const contactCopy = contact?.copy[t.meta.code];
+  const whatsapp = contact?.whatsapp ?? translations.en.cardInfo.whatsapp;
+  const phone = contact?.phone ?? translations.en.cardInfo.phone2;
+  const email = contact?.email ?? translations.en.cardInfo.email;
+  const map = contact?.map ?? { latitude: 36.7283832, longitude: 68.867589 };
+  const mapTitle = contactCopy?.mapTitle ?? t.ui.locationMap;
+  const mapNote = contactCopy ? contactCopy.mapNote : t.ui.mapNote;
+  const mapLabel = contactCopy?.mapLabel ?? cardInfo.mapLabel;
+  const mapUrl = `https://www.google.com/maps?q=${map.latitude},${map.longitude}&z=17&output=embed`;
+  const whatsappLabel = displayPhoneNumber(whatsapp);
+  const phoneLabel = displayPhoneNumber(phone);
+  const whatsappUrl = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
+  const phoneUrl = `tel:${phone.replace(/[^+0-9]/g, "")}`;
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -168,6 +223,8 @@ export default function App() {
   }, [slides.length]);
 
   useEffect(() => {
+    if (services.length < 2) return undefined;
+
     const timer = setInterval(() => {
       setServiceIndex((prev) => (prev + 1) % services.length);
     }, 4800);
@@ -176,17 +233,12 @@ export default function App() {
   }, [services.length]);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    document.documentElement.style.colorScheme = darkMode ? "dark" : "light";
-    window.localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
-
-  useEffect(() => {
     document.documentElement.lang = t.meta.code;
     document.documentElement.dir = t.meta.dir;
     document.body.dir = t.meta.dir;
     window.localStorage.setItem("language", language);
-  }, [language, t.meta.code, t.meta.dir]);
+    onLanguageChange?.(t.meta.code);
+  }, [language, onLanguageChange, t.meta.code, t.meta.dir]);
 
   useEffect(() => {
     const sectionIds = navLinks
@@ -228,29 +280,21 @@ export default function App() {
     };
   }, [navLinks]);
 
-  const activeSlide = useMemo(
-    () => slides[currentSlide],
-    [slides, currentSlide]
-  );
-  const activeService = useMemo(
-    () => services[serviceIndex],
-    [services, serviceIndex]
-  );
+  const activeSlideIndex = currentSlide % slides.length;
+  const activeSlide = slides[activeSlideIndex];
+  const selectedServiceIndex = services.length ? serviceIndex % services.length : 0;
+  const activeService = services[selectedServiceIndex];
 
-  const upcomingServices = useMemo(
-    () =>
-      [1, 2, 3].map((offset) => {
-        const index = (serviceIndex + offset) % services.length;
-        return {
-          ...services[index],
-          index,
-        };
-      }),
-    [serviceIndex, services]
+  const upcomingServices = Array.from(
+    { length: Math.min(3, Math.max(0, services.length - 1)) },
+    (_, offset) => {
+      const index = (selectedServiceIndex + offset + 1) % services.length;
+      return { ...services[index], index };
+    },
   );
 
   const serviceCountLabel = String(services.length).padStart(2, "0");
-  const activeServiceLabel = String(serviceIndex + 1).padStart(2, "0");
+  const activeServiceLabel = String(selectedServiceIndex + 1).padStart(2, "0");
   const handleNavClick = (sectionId) => {
     setActiveSection(sectionId);
     setMobileOpen(false);
@@ -296,11 +340,10 @@ export default function App() {
 
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-[#121133]/85">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-          <a href="#home" className="min-w-0 shrink-0">
+          <a href="#home" aria-label={clinicName} className="min-w-0">
             <Logo
               darkMode={darkMode}
-              title={t.logo.title}
-              subtitle={t.logo.subtitle}
+              {...logo}
               sizeClass="h-14 w-14"
             />
           </a>
@@ -308,7 +351,7 @@ export default function App() {
           <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((link) => (
               <a
-                key={link.name}
+                key={link.href}
                 href={link.href}
                 onClick={() => handleNavClick(link.href.slice(1))}
                 aria-current={
@@ -376,14 +419,17 @@ export default function App() {
               )}
             </button>
 
-            <div
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
               className={`inline-flex items-center gap-2 rounded-full border border-[#1b174c]/10 bg-[#1b174c]/5 px-4 py-2 text-sm font-semibold text-[#1b174c] dark:border-[#6fd3c1]/20 dark:bg-[#6fd3c1]/10 dark:text-[#6fd3c1] ${
                 isRTL ? "flex-row-reverse" : ""
               }`}
             >
               <Phone className="h-4 w-4 shrink-0" />
-              {cardInfo.whatsapp}
-            </div>
+              <bdi dir="ltr">{whatsappLabel}</bdi>
+            </a>
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
@@ -415,6 +461,8 @@ export default function App() {
               onClick={() => setMobileOpen((v) => !v)}
               className="inline-flex rounded-xl border border-slate-200 p-2 text-slate-700 dark:border-white/10 dark:text-white"
               aria-label={t.ui.toggleMenu}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" />
@@ -425,12 +473,12 @@ export default function App() {
           </div>
         </div>
 
-        {mobileOpen && (
-          <div className="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-[#121133] lg:hidden">
+        <nav id="mobile-navigation" aria-label={t.ui.navigation} hidden={!mobileOpen} className="lg:hidden">
+          <div className="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-[#121133]">
             <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-start sm:px-6 lg:px-8">
               {navLinks.map((link) => (
                 <a
-                  key={link.name}
+                  key={link.href}
                   href={link.href}
                   onClick={() => handleNavClick(link.href.slice(1))}
                   aria-current={
@@ -479,17 +527,20 @@ export default function App() {
                 </button>
               </div>
 
-              <div
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
                 className={`mt-2 inline-flex items-center gap-2 rounded-xl border border-[#1b174c]/10 bg-[#1b174c]/5 px-3 py-3 text-sm font-semibold text-[#1b174c] dark:border-[#6fd3c1]/20 dark:bg-[#6fd3c1]/10 dark:text-[#6fd3c1] ${
                   isRTL ? "flex-row-reverse" : ""
                 }`}
               >
                 <Phone className="h-4 w-4 shrink-0" />
-                {cardInfo.whatsapp}
-              </div>
+                <bdi dir="ltr">{whatsappLabel}</bdi>
+              </a>
             </div>
           </div>
-        )}
+        </nav>
       </header>
 
       <main>
@@ -500,9 +551,9 @@ export default function App() {
           <div className="absolute inset-0">
             {slides.map((slide, index) => (
               <div
-                key={slide.title}
+                key={slide.id ?? slide.title}
                 className={`absolute inset-0 bg-cover bg-center transition-opacity duration-700 ${
-                  index === currentSlide ? "opacity-100" : "opacity-0"
+                  index === activeSlideIndex ? "opacity-100" : "opacity-0"
                 }`}
                 style={{ backgroundImage: `url(${slide.image})` }}
               />
@@ -519,7 +570,7 @@ export default function App() {
                 }`}
               >
                 <ShieldCheck className="h-4 w-4 shrink-0" />
-                {t.sections.heroBadge}
+                {heroCopy?.badge ?? t.sections.heroBadge}
               </div>
 
               <h1 className="text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">
@@ -536,7 +587,7 @@ export default function App() {
                     isRTL ? "flex-row-reverse" : ""
                   }`}
                 >
-                  {t.ui.bookConsultation}
+                  {heroCopy?.primaryAction ?? t.ui.bookConsultation}
                   <ArrowRight
                     className={isRTL ? "h-4 w-4 rotate-180" : "h-4 w-4"}
                   />
@@ -545,14 +596,14 @@ export default function App() {
                   href="#services"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/15"
                 >
-                  {t.ui.exploreServices}
+                  {heroCopy?.secondaryAction ?? t.ui.exploreServices}
                 </a>
               </div>
 
               <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-3">
-                {stats.map((item) => (
+                {stats.map((item, index) => (
                   <div
-                    key={item.label}
+                    key={index}
                     className="rounded-3xl border border-white/10 bg-white/10 p-5 backdrop-blur-md"
                   >
                     <p className="text-2xl font-black">{item.value}</p>
@@ -566,23 +617,23 @@ export default function App() {
               <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-2xl dark:bg-[#17163a]">
                 <img
                   src={activeSlide.image}
-                  alt={activeSlide.title}
+                  alt={hero ? (activeSlide.alt ?? "") : activeSlide.title}
                   className="h-[280px] w-full object-cover sm:h-[360px] lg:h-[420px]"
                 />
                 <div className="p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-4">
                     <div className="text-start">
                       <p className="text-xs font-semibold tracking-[0.24em] text-[#1b174c]/70 dark:text-[#6fd3c1]/80">
-                        {t.ui.featuredCare}
+                        {heroCopy?.featuredLabel ?? t.ui.featuredCare}
                       </p>
                       <h3 className="mt-2 text-lg font-black text-slate-900 dark:text-white sm:text-xl">
-                        {t.ui.dentalExperience}
+                        {heroCopy?.featuredTitle ?? t.ui.dentalExperience}
                       </h3>
                     </div>
                     <Smile className="h-10 w-10 shrink-0 text-[#1b174c] dark:text-[#6fd3c1]" />
                   </div>
                   <p className="mt-4 text-start text-sm leading-7 text-slate-600 dark:text-slate-300">
-                    {t.ui.dentalExperienceText}
+                    {heroCopy?.featuredText ?? t.ui.dentalExperienceText}
                   </p>
                 </div>
               </div>
@@ -608,7 +659,7 @@ export default function App() {
                   key={index}
                   onClick={() => setCurrentSlide(index)}
                   className={`h-2.5 rounded-full transition-all ${
-                    index === currentSlide
+                    index === activeSlideIndex
                       ? "w-8 bg-white"
                       : "w-2.5 bg-white/40"
                   }`}
@@ -644,8 +695,8 @@ export default function App() {
               />
               <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(27,23,76,0.10)] dark:border-white/10 dark:bg-[#17163a] dark:shadow-none">
                 <img
-                  src={doctorImage}
-                  alt={cardInfo.doctorName}
+                  src={about?.portrait ?? doctorImage}
+                  alt={aboutCopy ? (aboutCopy.portraitAlt ?? "") : doctorName}
                   className="h-[340px] w-full object-cover sm:h-[420px] lg:h-[560px]"
                 />
               </div>
@@ -653,49 +704,53 @@ export default function App() {
 
             <div className="order-1 lg:order-2">
               <SectionHeading
-                badge={t.sections.aboutBadge}
-                title={t.sections.aboutTitle}
-                description={t.sections.aboutDescription}
+                badge={aboutCopy?.badge ?? t.sections.aboutBadge}
+                title={aboutCopy?.title ?? t.sections.aboutTitle}
+                description={aboutCopy?.description ?? t.sections.aboutDescription}
                 darkMode={darkMode}
               />
 
               <div className="mt-8 rounded-[2rem] bg-white p-6 text-slate-900 shadow-2xl shadow-[#1b174c]/10 ring-1 ring-slate-200 dark:bg-[#131233] dark:text-white dark:ring-white/10 sm:p-8">
                 <p className="text-sm font-semibold tracking-[0.24em] text-[#1b174c]/65 dark:text-white/65">
-                  {t.ui.leadDentist}
+                  {aboutCopy?.dentistRole ?? t.ui.leadDentist}
                 </p>
                 <h3 className="mt-2 text-2xl font-black">
-                  {cardInfo.doctorName}
+                  {doctorName}
                 </h3>
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 dark:text-white/80">
-                  {t.sections.leadDentistText}
+                  {aboutCopy?.biography ?? t.sections.leadDentistText}
                 </p>
               </div>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[
                   {
+                    id: "education",
                     icon: GraduationCap,
-                    title: cardInfo.education,
-                    text: cardInfo.educationSource,
+                    title: aboutCopy?.education ?? cardInfo.education,
+                    text: aboutCopy?.educationSource ?? cardInfo.educationSource,
                   },
                   {
+                    id: "specialization",
                     icon: Microscope,
-                    title: t.ui.specialization,
-                    text: cardInfo.specialization,
+                    title: aboutCopy?.specializationLabel ?? t.ui.specialization,
+                    text: aboutCopy?.specialization ?? cardInfo.specialization,
                   },
                   {
+                    id: "membership",
                     icon: BadgeCheck,
-                    title: t.ui.professionalMembership,
-                    text: cardInfo.membership,
+                    title: aboutCopy?.membershipLabel ?? t.ui.professionalMembership,
+                    text: aboutCopy?.membership ?? cardInfo.membership,
                   },
                   {
+                    id: "experience",
                     icon: Building2,
-                    title: t.ui.experience,
-                    text: cardInfo.experience,
+                    title: aboutCopy?.experienceLabel ?? t.ui.experience,
+                    text: aboutCopy?.experience ?? cardInfo.experience,
                   },
                 ].map((item) => (
                   <div
-                    key={item.title}
+                    key={item.id}
                     className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-[#17163a] dark:shadow-none"
                   >
                     <item.icon className="h-9 w-9 text-[#1b174c] dark:text-[#6fd3c1]" />
@@ -723,13 +778,13 @@ export default function App() {
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <SectionHeading
-                badge={t.sections.servicesBadge}
-                title={t.sections.servicesTitle}
-                description={t.sections.servicesDescription}
+                badge={serviceCopy?.badge ?? t.sections.servicesBadge}
+                title={serviceCopy?.title ?? t.sections.servicesTitle}
+                description={serviceCopy?.description ?? t.sections.servicesDescription}
                 darkMode={darkMode}
               />
 
-              <div className="flex items-center gap-2 self-start lg:self-auto">
+              {services.length > 1 && <div className="flex items-center gap-2 self-start lg:self-auto">
                 <div
                   className={`inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-[11px] font-semibold tracking-[0.24em] text-slate-500 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-white/60 ${
                     isRTL ? "flex-row-reverse" : ""
@@ -762,10 +817,10 @@ export default function App() {
                     <ChevronRight className="h-5 w-5" />
                   )}
                 </button>
-              </div>
+              </div>}
             </div>
 
-            <div className="mt-8 grid gap-4 xl:grid-cols-[1.18fr_0.82fr]">
+            {activeService && <div className={`mt-8 grid gap-4 ${upcomingServices.length ? "xl:grid-cols-[1.18fr_0.82fr]" : ""}`}>
               <div className="relative overflow-hidden rounded-[2rem] border border-[#1b174c]/10 bg-[linear-gradient(145deg,#15113c_0%,#1b174c_42%,#0b1027_100%)] p-1 shadow-[0_40px_120px_rgba(27,23,76,0.22)] dark:border-white/10">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(111,211,193,0.30),transparent_26%),radial-gradient(circle_at_18%_24%,rgba(255,255,255,0.14),transparent_20%)]" />
 
@@ -801,9 +856,9 @@ export default function App() {
                     </p>
 
                     <div className="mt-5 grid gap-2 sm:grid-cols-3">
-                      {activeService.highlights.map((item) => (
+                      {activeService.highlights.map((item, index) => (
                         <div
-                          key={item}
+                          key={index}
                           className="group rounded-3xl border border-white/10 bg-white/5 p-3 text-start backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-white/10"
                         >
                           <p className="text-[11px] font-semibold tracking-[0.24em] text-[#6fd3c1]/80">
@@ -845,12 +900,12 @@ export default function App() {
                   <div className="relative">
                     <div className="absolute inset-8 rounded-full bg-[#6fd3c1]/25 blur-3xl" />
                     <div
-                      key={activeService.title}
+                      key={activeService.id ?? activeService.title}
                       className="relative h-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/5 shadow-2xl"
                     >
                       <img
                         src={activeService.image}
-                        alt={activeService.title}
+                        alt={serviceCatalog ? (activeService.alt ?? "") : activeService.title}
                         className={`h-full min-h-[250px] w-full transition duration-700 lg:min-h-[340px] ${
                           activeService.imageClassName ??
                           "object-cover hover:scale-105"
@@ -876,7 +931,7 @@ export default function App() {
                             {activeService.eyebrow}
                           </p>
                           <p className="mt-1.5 text-sm leading-5 text-white/72">
-                            {t.sections.activeServiceCardText}
+                            {serviceCopy?.featuredText ?? t.sections.activeServiceCardText}
                           </p>
                         </div>
                       </div>
@@ -885,10 +940,10 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="grid gap-3">
+              {upcomingServices.length > 0 && <div className="grid gap-3">
                 {upcomingServices.map((service, position) => (
                   <button
-                    key={service.title}
+                    key={service.id ?? service.title}
                     onClick={() => setServiceIndex(service.index)}
                     className="group text-start"
                     aria-label={`Show ${service.title}`}
@@ -931,17 +986,17 @@ export default function App() {
                     </div>
                   </button>
                 ))}
-              </div>
-            </div>
+              </div>}
+            </div>}
 
-            <div className="mt-5 flex gap-2 overflow-x-auto pb-2">
+            {services.length > 1 && <div className="mt-5 flex gap-2 overflow-x-auto pb-2">
               {services.map((service, index) => (
                 <button
-                  key={service.title}
+                  key={service.id ?? service.title}
                   onClick={() => setServiceIndex(index)}
-                  aria-pressed={index === serviceIndex}
+                  aria-pressed={index === selectedServiceIndex}
                   className={`min-w-[170px] rounded-[1.2rem] border px-3 py-3 text-start transition duration-300 ${
-                    index === serviceIndex
+                    index === selectedServiceIndex
                       ? "border-[#1b174c]/10 bg-[#1b174c] text-white shadow-xl shadow-[#1b174c]/15 dark:border-[#6fd3c1]/20 dark:bg-[#6fd3c1] dark:text-[#0e0d26]"
                       : "border-slate-200 bg-white/80 text-slate-700 shadow-sm backdrop-blur-xl hover:-translate-y-0.5 hover:border-[#1b174c]/15 dark:border-white/10 dark:bg-white/5 dark:text-white/80"
                   }`}
@@ -953,7 +1008,7 @@ export default function App() {
                   >
                     <span
                       className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
-                        index === serviceIndex
+                        index === selectedServiceIndex
                           ? "bg-white/12 text-white dark:bg-[#0e0d26]/10 dark:text-[#0e0d26]"
                           : "bg-[#1b174c]/6 text-[#1b174c] dark:bg-white/10 dark:text-[#6fd3c1]"
                       }`}
@@ -963,7 +1018,7 @@ export default function App() {
                     <div>
                       <p
                         className={`text-[10px] font-semibold tracking-[0.24em] ${
-                          index === serviceIndex
+                          index === selectedServiceIndex
                             ? "text-white/70 dark:text-[#0e0d26]/60"
                             : "text-slate-400 dark:text-white/45"
                         }`}
@@ -977,7 +1032,8 @@ export default function App() {
                   </div>
                 </button>
               ))}
-            </div>
+            </div>}
+            {!activeService && <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">{t.ui.noServices}</p>}
           </div>
         </section>
 
@@ -988,9 +1044,9 @@ export default function App() {
           <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
             <div className="rounded-[2rem] border border-slate-200 bg-white p-6 text-slate-900 shadow-[0_20px_60px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[#131233] dark:text-white dark:shadow-none sm:p-8">
               <SectionHeading
-                badge={t.sections.contactBadge}
-                title={t.sections.contactTitle}
-                description={t.sections.contactDescription}
+                badge={contactCopy?.badge ?? t.sections.contactBadge}
+                title={contactCopy?.title ?? t.sections.contactTitle}
+                description={contactCopy?.description ?? t.sections.contactDescription}
                 darkMode={darkMode}
               />
 
@@ -1011,7 +1067,7 @@ export default function App() {
                       rel="noreferrer"
                       className="mt-1 block font-semibold text-slate-900 dark:text-white"
                     >
-                      {cardInfo.whatsapp}
+                      <bdi dir="ltr">{whatsappLabel}</bdi>
                     </a>
                   </div>
                 </div>
@@ -1026,9 +1082,9 @@ export default function App() {
                     <p className="text-sm font-semibold text-slate-500 dark:text-white/70">
                       {t.ui.phone}
                     </p>
-                    <p className="mt-1 font-semibold text-slate-900 dark:text-white">
-                      {cardInfo.phone2}
-                    </p>
+                    <a href={phoneUrl} className="mt-1 block font-semibold text-slate-900 dark:text-white">
+                      <bdi dir="ltr">{phoneLabel}</bdi>
+                    </a>
                   </div>
                 </div>
 
@@ -1048,7 +1104,7 @@ export default function App() {
                       rel="noreferrer"
                       className="mt-1 block break-all font-semibold text-slate-900 dark:text-white"
                     >
-                      {cardInfo.email}
+                      <bdi dir="ltr">{email}</bdi>
                     </a>
                   </div>
                 </div>
@@ -1064,10 +1120,10 @@ export default function App() {
                       {t.ui.clinicAddress}
                     </p>
                     <p className="mt-1 font-semibold text-slate-900 dark:text-white">
-                      {cardInfo.location}
+                      {contactCopy?.address ?? cardInfo.location}
                     </p>
                     <p className="mt-1 text-sm text-slate-600 dark:text-white/75">
-                      {cardInfo.mapLabel}
+                      {mapLabel}
                     </p>
                   </div>
                 </div>
@@ -1077,15 +1133,15 @@ export default function App() {
             <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[#17163a] dark:shadow-none">
               <div className="border-b border-slate-100 px-5 py-5 dark:border-white/10 sm:px-6">
                 <h3 className="text-start text-xl font-black text-slate-900 dark:text-white">
-                  {t.ui.locationMap}
+                  {mapTitle}
                 </h3>
-                <p className="mt-2 text-start text-sm text-slate-600 dark:text-slate-300">
-                  {t.ui.mapNote}
-                </p>
+                {mapNote && (
+                  <p className="mt-2 text-start text-sm text-slate-600 dark:text-slate-300">{mapNote}</p>
+                )}
               </div>
               <iframe
-                title={t.ui.locationMap}
-                src="https://www.google.com/maps?q=36.7283832,68.867589&z=17&output=embed"
+                title={mapTitle}
+                src={mapUrl}
                 className="h-[340px] w-full rounded-b-[2rem] sm:h-[460px]"
                 style={{ border: 0 }}
                 loading="lazy"
@@ -1096,29 +1152,30 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white text-slate-900 dark:border-white/10 dark:bg-[#0a0a18] dark:text-white">
+      <footer id="site-footer" className="scroll-mt-24 border-t border-slate-200 bg-white text-slate-900 dark:border-white/10 dark:bg-[#0a0a18] dark:text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_0.8fr_0.8fr] lg:px-8 lg:py-16">
           <div className="text-start">
             <Logo
               light={darkMode}
               darkMode={darkMode}
-              title={t.logo.title}
-              subtitle={t.logo.subtitle}
+              {...logo}
               sizeClass="h-16 w-16"
             />
-            <p className="mt-6 max-w-md text-sm leading-7 text-slate-600 dark:text-white/70">
-              {t.sections.footerText}
-            </p>
+            {footerText && (
+              <p className="mt-6 max-w-md text-sm leading-7 text-slate-600 dark:text-white/70">
+                {footerText}
+              </p>
+            )}
           </div>
 
           <div className="text-start">
             <h4 className="text-sm font-bold tracking-[0.24em] text-slate-500 dark:text-white/55">
-              {t.ui.navigation}
+              {brandingCopy?.navigationHeading ?? t.ui.navigation}
             </h4>
             <div className="mt-5 flex flex-col gap-3 text-sm text-slate-700 dark:text-white/80">
               {navLinks.map((link) => (
                 <a
-                  key={link.name}
+                  key={link.href}
                   href={link.href}
                   className="transition hover:text-[#1b174c] dark:hover:text-[#6fd3c1]"
                 >
@@ -1130,21 +1187,25 @@ export default function App() {
 
           <div className="text-start">
             <h4 className="text-sm font-bold tracking-[0.24em] text-slate-500 dark:text-white/55">
-              {t.ui.contact}
+              {brandingCopy?.contactHeading ?? t.ui.contact}
             </h4>
             <div className="mt-5 space-y-3 text-sm text-slate-700 dark:text-white/80">
-              <p>{cardInfo.doctorName}</p>
-              <p className="block">{cardInfo.whatsapp}</p>
-              <p className="block">{cardInfo.phone2}</p>
+              <p>{doctorName}</p>
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="block transition hover:text-[#1b174c] dark:hover:text-[#6fd3c1]">
+                <bdi dir="ltr">{whatsappLabel}</bdi>
+              </a>
+              <a href={phoneUrl} className="block transition hover:text-[#1b174c] dark:hover:text-[#6fd3c1]">
+                <bdi dir="ltr">{phoneLabel}</bdi>
+              </a>
               <a
                 href={gmailComposeUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="block break-all transition hover:text-[#1b174c] dark:hover:text-[#6fd3c1]"
               >
-                {cardInfo.email}
+                <bdi dir="ltr">{email}</bdi>
               </a>
-              <p>{cardInfo.mapLabel}</p>
+              <p>{mapLabel}</p>
             </div>
           </div>
         </div>
@@ -1153,17 +1214,21 @@ export default function App() {
           <div className="mx-auto grid max-w-7xl gap-3 px-4 py-5 text-xs text-slate-500 dark:text-white/50 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:px-6 lg:px-8">
             <div className="hidden sm:block" aria-hidden="true" />
             <p className="text-center">
-              © {new Date().getFullYear()} {cardInfo.clinicName}.{" "}
-              {t.ui.allRightsReserved}
+              © {new Date().getFullYear()} {clinicName}.{copyright && ` ${copyright}`}
             </p>
-            <a
-              href={developerWhatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-center text-xs font-semibold text-[#1b174c] transition hover:text-[#0f0c33] dark:text-[#6fd3c1] dark:hover:text-white sm:justify-self-end sm:text-right"
-            >
-              {t.ui.contactDeveloper}
-            </a>
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:justify-end">
+              {footerLinks.map(({ id, url, labels }) => (
+                <a
+                  key={id}
+                  href={url}
+                  target={url.startsWith("#") ? undefined : "_blank"}
+                  rel="noreferrer"
+                  className="text-center text-xs font-semibold text-[#1b174c] transition hover:text-[#0f0c33] dark:text-[#6fd3c1] dark:hover:text-white"
+                >
+                  {labels[t.meta.code]}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </footer>

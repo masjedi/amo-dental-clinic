@@ -17,6 +17,18 @@ node_modules
 dist
 dist-ssr
 *.local
+/.env
+/.env.*
+!/.env.example
+/auth.json
+/vendor/
+/public/build/
+/public/hot
+/public/storage
+
+# Local downloads unrelated to the clinic
+/src/assets/logo/OfficeSetup.exe
+/src/assets/logo/immovable-search-*.pdf
 
 # Editor directories and files
 .vscode/*

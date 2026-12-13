@@ -1,0 +1,55 @@
+{
+  "copy": {
+    "en": {
+      "badge": "About Sharifi",
+      "title": "Modern dentistry rooted in trust, hygiene, and comfort",
+      "description": "Sharifi Dental Clinic in Kunduz is led by Dr. Mohammadullah Sharifi and focuses on quality dental treatment, patient comfort, and dependable care using modern techniques.",
+      "dentistRole": "Lead Dentist",
+      "doctorName": "Dr. Mohammadullah Sharifi",
+      "biography": "Dedicated to helping patients improve oral health, restore smile aesthetics, and receive dependable dental solutions in a calm, welcoming setting.",
+      "portraitAlt": "Dr. Mohammadullah Sharifi",
+      "education": "MD in Stomatology",
+      "educationSource": "Kunduz University graduate",
+      "specializationLabel": "Specialization",
+      "specialization": "Treatment of oral diseases, dental care, and oral & maxillofacial surgery",
+      "membershipLabel": "Professional Membership",
+      "membership": "Member of the Afghanistan Stomatology Association",
+      "experienceLabel": "Experience",
+      "experience": "Professional background includes service at the National Curative and Specialized Stomatology Hospital in Kabul."
+    },
+    "fa": {
+      "badge": "درباره شریفي",
+      "title": "تداوي مدرن دندان بر اساس اعتماد، صحت و راحتی",
+      "description": "کلینیک دندان آمو در کندز تحت مدیریت داکتر محمدالله شریفی فعالیت میکند، و بر تداوي باکیفیت، راحتی مریض، و مراقبت قابل اعتماد با استفاده از روش‌ های مدرن تمرکز دارد.",
+      "dentistRole": "داکتر مسئول",
+      "doctorName": "داکتر محمدالله شریفی ",
+      "biography": "متعهد به کمک به مریضان برای بهبود سلامت دهان و دندان، بازگرداندن زیبایی لبخند و دریافت راهکارهای قابل اعتماد تداوي دندان در محیطی آرام و خوشایند.",
+      "portraitAlt": "داکتر محمدالله شریفی ",
+      "education": "دکتر طب ستوماتولوژی",
+      "educationSource": "فارغ پوهنتون کندز، کار کرده شده در شفاخانه دولتي میوند کابل",
+      "specializationLabel": "تخصص",
+      "specialization": "تداوی امراض دهن، مراقبت دندان و جراحی دهان و فک و صورت",
+      "membershipLabel": "عضویت حرفه‌ای",
+      "membership": "عضو انجمن ستوماتولوژی افغانستان",
+      "experienceLabel": "تجربه",
+      "experience": "سابقه کاری شامل خدمت در شفاخانه ملی معالجوی و تخصصی ستوماتولوژی کابل می‌ باشد."
+    },
+    "ps": {
+      "badge": "د کلینیک په اړه",
+      "title": "عصري د غاښونو درملنه چې پر باور، نظافت او آرامۍ ولاړه ده",
+      "description": "شریفي د غاښونو کلینیک، د ډاکټر محمدالله شریفي تر مشرۍ لاندې، په ویاړ سره په کندز، افغانستان کې لوړ معیار، ناروغ-محوره د غاښونو خدمتونه وړاندې کوي، او د عصري درملنې، هوساینې، او ډاډمنو موسکاوو لپاره ژمن دی.",
+      "dentistRole": "مسؤول د غاښونو ډاکټر",
+      "doctorName": "ډاکټر محمدالله شریفي",
+      "biography": "ژمن دی چې له ناروغانو سره د خولې روغتیا په ښه کولو، د موسکا ښکلا بېرته راګرځولو او باوري حللارو په برابرولو کې مرسته وکړي.",
+      "portraitAlt": "ډاکټر محمدالله شریفي",
+      "education": "د ستوماتولوژۍ ډاکټر",
+      "educationSource": "د کندز پوهنتون فارغ",
+      "specializationLabel": "تخصص",
+      "specialization": "د خولې ناروغیو درملنه، د غاښونو پاملرنه، او د خولې، ژامې او مخ جراحي",
+      "membershipLabel": "مسلکي غړیتوب",
+      "membership": "د افغانستان د ستوماتولوژۍ ټولنې غړی",
+      "experienceLabel": "تجربه",
+      "experience": "مسلکي مخینه پکې د کابل په ملي معالجوي او تخصصي ستوماتولوژۍ روغتون کې خدمت هم شامل دی."
+    }
+  }
+}

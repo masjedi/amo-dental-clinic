@@ -1,0 +1,16 @@
+{
+  "copy": {
+    "en": {
+      "title": "Sharifi Dental Clinic",
+      "description": "Sharifi Dental Clinic offers professional dental services in Kunduz."
+    },
+    "fa": {
+      "title": "کلینیک دندان شریفی",
+      "description": "کلینیک دندان شریفی ارائه دهنده خدمات حرفه‌ای دندانپزشکی در کندز."
+    },
+    "ps": {
+      "title": "د شریفي غاښونو کلینیک",
+      "description": "د شریفي غاښونو کلینیک په کندز کې د غاښونو مسلکي خدمات وړاندې کوي."
+    }
+  }
+}

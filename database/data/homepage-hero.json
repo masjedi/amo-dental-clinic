@@ -1,0 +1,141 @@
+{
+  "copy": {
+    "en": {
+      "badge": "Professional Dental Care in Kunduz",
+      "primaryAction": "Book a Consultation",
+      "secondaryAction": "Explore Services",
+      "featuredLabel": "Featured Care",
+      "featuredTitle": "Sharifi Dental Experience",
+      "featuredText": "Elegant care, modern methods, and patient-centered treatment designed for healthy and confident smiles.",
+      "stats": [
+        {
+          "value": "13+",
+          "label": "Specialized services"
+        },
+        {
+          "value": "2",
+          "label": "Clinic phone numbers"
+        },
+        {
+          "value": "Family",
+          "label": "Friendly care"
+        }
+      ]
+    },
+    "fa": {
+      "badge": "مراقبت حرفه‌ای دندان در کندز",
+      "primaryAction": "وقت مشاوره",
+      "secondaryAction": "مشاهده خدمات",
+      "featuredLabel": "خدمات ویژه",
+      "featuredTitle": "تجربه کلینیک دندان شریفي",
+      "featuredText": "مراقبت حرفه‌ای، روش‌های مدرن و تداوي مریض محور برای لبخند سالم و با اعتمادبه‌نفس.",
+      "stats": [
+        {
+          "value": "13+",
+          "label": "خدمات تخصصی"
+        },
+        {
+          "value": "2",
+          "label": "شماره تماس کلینیک"
+        },
+        {
+          "value": "خانوادگی",
+          "label": "مراقبت دوستانه"
+        }
+      ]
+    },
+    "ps": {
+      "badge": "په کندز کې مسلکي د غاښونو پاملرنه",
+      "primaryAction": "د مشوري وخت وټاکي",
+      "secondaryAction": "خد متو نه وګورئ",
+      "featuredLabel": "ځانګړې پاملرنه",
+      "featuredTitle": "د شريفي د غاښونو کلینیک تجربه",
+      "featuredText": "مسلکي پاملرنه، عصري لارې او د ناروغ پر بنسټ درملنه. د سالم او ډاډمني موسکا لپاره.",
+      "stats": [
+        {
+          "value": "13+",
+          "label": "تخصصي خدمتونه"
+        },
+        {
+          "value": "2",
+          "label": "د کلینیک د اړیکې شمېرې"
+        },
+        {
+          "value": "کورنۍ",
+          "label": "دوستانه پاملرنه"
+        }
+      ]
+    }
+  },
+  "slides": [
+    {
+      "image": "Lab.avif",
+      "copy": {
+        "en": {
+          "title": "Professional dental care with comfort and precision",
+          "subtitle": "Sharifi Dental Clinic in Kunduz provides modern restorative, cosmetic, and family dental treatments in a clean and welcoming environment.",
+          "alt": "Professional dental care with comfort and precision",
+          "image_id": null
+        },
+        "fa": {
+          "title": "مراقبت حرفه‌ای دندان با راحتی و دقت",
+          "subtitle": "کلینیک دندان شریفي در کندز خدمات مدرن ترمیم، زیبایی و خانوادگی تداوي دندان را در محیط پاک و مسلکي ارائه میکند.",
+          "alt": "مراقبت حرفه‌ای دندان با راحتی و دقت",
+          "image_id": null
+        },
+        "ps": {
+          "title": "د ارامۍ او دقت سره مسلکي د غاښونو پاملرنه",
+          "subtitle": "د کندز د شريفي د غاښونو کلینیک په پاک او هوسا چاپېریال کې عصري ترمیمي، ښکلايي او کورنۍ د غاښونو خدمات وړاندې کوي.",
+          "alt": "د ارامۍ او دقت سره مسلکي د غاښونو پاملرنه",
+          "image_id": null
+        }
+      }
+    },
+    {
+      "image": "chair.jpg",
+      "copy": {
+        "en": {
+          "title": "Modern smile care for children and adults",
+          "subtitle": "Led by Dr. Mohammadullah Sharifi, the clinic focuses on trusted treatment, aesthetic results, and patient-friendly care.",
+          "alt": "Modern smile care for children and adults",
+          "image_id": null
+        },
+        "fa": {
+          "title": "مراقبت مدرن از لبخند برای اطفال و بزرگسالان",
+          "subtitle": "تحت نظر داکتر محمدالله شریفی، کلینیک بر درمان قابل اعتماد، نتایج زیبایی و مراقبت دوستانه برای مریض تمرکز دارد.",
+          "alt": "مراقبت مدرن از لبخند برای اطفال و بزرگسالان",
+          "image_id": null
+        },
+        "ps": {
+          "title": "د ماشومانو او لویانو لپاره د موسکا عصري پاملرنه",
+          "subtitle": "د ډاکټر محمدالله شریفي تر مشرۍ لاندې، د شريفي کلینیک پر باوري درملنې، ښکلايي پایلو او د ناروغ په ښي پاملرنې تمرکز کوي.",
+          "alt": "د ماشومانو او لویانو لپاره د موسکا عصري پاملرنه",
+          "image_id": null
+        }
+      }
+    },
+    {
+      "image": "deep-cleaning.jpg",
+      "copy": {
+        "en": {
+          "title": "From oral treatment to advanced cosmetic dentistry",
+          "subtitle": "Quality materials, advanced techniques, and dedicated care for healthy, confident smiles in Kunduz, Afghanistan.",
+          "alt": "From oral treatment to advanced cosmetic dentistry",
+          "image_id": null
+        },
+        "fa": {
+          "title": "از تداوی دهان تا تداوي دندان و زیبايي پیشرفته",
+          "subtitle": "مواد باکیفیت، روشهای پیشرفته و مراقبت متعهدانه برای لبخندهای سالم و بااعتمادبه‌ نفس در کندز، افغانستان.",
+          "alt": "از تداوی دهان تا تداوي دندان و زیبايي پیشرفته",
+          "image_id": null
+        },
+        "ps": {
+          "title": "د خولې له درملنې تر پرمختللې د غاښونو ښکلايي درملنې پورې",
+          "subtitle": "کیفیت لرونکي مواد، پرمختللې طریقې او ژمنه لرونکې پاملرنه په کندز، افغانستان کې د سالمې او باوري موسکا لپاره.",
+          "alt": "د خولې له درملنې تر پرمختللې د غاښونو ښکلايي درملنې پورې",
+          "image_id": null
+        }
+      }
+    }
+  ]
+}
