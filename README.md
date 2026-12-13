@@ -23,6 +23,39 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The public homepage uses th
 
 For frontend hot reload, run `npm run dev:laravel` in a second terminal and continue opening the Laravel URL.
 
+## Docker
+
+The default image serves the Laravel homepage and staff dashboard on port 80. It builds the Inertia assets and installs the locked PHP dependencies. It does not include a database, local uploads or an application key.
+
+```powershell
+docker build -t amo-dental-clinic:laravel .
+```
+
+If your network uses a private certificate authority, supply a trusted PEM bundle at build time with `docker build --secret id=build_ca,src=path/to/ca-bundle.pem -t amo-dental-clinic:laravel .`. Only the dependency installation steps receive the bundle.
+
+Use runtime environment variables or a local, ignored `.env.docker` file. The following example assumes a dedicated MySQL or MariaDB database reachable from Docker Desktop on the host. For a database on a Docker network, attach both containers to that network and use the database service name as `DB_HOST`.
+
+```dotenv
+APP_URL=http://127.0.0.1:8080
+APP_KEY=
+DB_HOST=host.docker.internal
+DB_PORT=3306
+DB_DATABASE=sharifi_dental_clinic
+DB_USERNAME=sharifi_clinic_app
+DB_PASSWORD=
+```
+
+Fill in the database credentials and keep the existing installation's `APP_KEY`. For a new installation, generate the key once with `docker run --rm amo-dental-clinic:laravel php artisan key:generate --show`. Set `APP_URL` to the actual public URL for deployment. Production mode and disabled debugging are the image defaults.
+
+Check the target database before applying migrations. Building and starting the image never run migrations automatically.
+
+```powershell
+docker run --rm --env-file .env.docker --user www-data amo-dental-clinic:laravel php artisan migrate --force
+docker run -d --name clinic-web --env-file .env.docker -p 127.0.0.1:8080:80 --mount type=volume,source=clinic-private,target=/var/www/html/storage/app/private amo-dental-clinic:laravel
+```
+
+Open [the homepage](http://127.0.0.1:8080/) or [staff login](http://127.0.0.1:8080/admin/login). On a fresh database, create the first staff account with `docker exec -it --user www-data clinic-web php artisan clinic:create-staff`. Reuse and back up the private volume together with the database. When moving an existing installation, copy its private uploads into the volume before switching traffic.
+
 ## Staff access
 
 Create an authorized staff account from the project directory.
@@ -68,4 +101,4 @@ php tests/PublicationHistoryTest.php
 
 ## Standalone build
 
-`npm run dev` starts the standalone Vite site. `npm run build` produces the static `dist` directory used by the existing Docker build. The Laravel asset build uses `public/build`; a Laravel deployment serves the `public` directory through a PHP-capable web server.
+`npm run dev` starts the standalone Vite site. `npm run build` produces the static `dist` directory. To serve only this standalone site with Nginx, build the optional image with `docker build --target static -t amo-dental-clinic:static .`. This target has no dashboard or database-backed content.
