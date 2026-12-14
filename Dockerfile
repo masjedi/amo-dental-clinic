@@ -9,6 +9,8 @@ RUN --mount=type=cache,target=/root/.npm --mount=type=secret,id=build_ca \
 
 COPY index.html vite.config.js ./
 COPY src/ ./src/
+COPY database/data/clinic-pages.json ./database/data/
+COPY resources/js/components/admin/ ./resources/js/components/admin/
 
 # The standalone site remains available with --target static.
 FROM frontend AS standalone-assets

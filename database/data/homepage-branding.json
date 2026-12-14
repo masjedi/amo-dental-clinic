@@ -10,22 +10,22 @@
         "services": "Services",
         "contact": "Contact"
       },
-      "footerText": "Sharifi Dental Clinic, led by Dr. Mohammadullah Sharifi, proudly offers exceptional, patient-focused dental care in Kunduz, Afghanistan, with a commitment to modern treatment, comfort, and confident smiles.",
+      "footerText": "Dental care for children and adults in Kunduz, led by Dr. Mohammadullah Sharifi.",
       "copyright": "All rights reserved.",
       "navigationHeading": "Navigation",
       "contactHeading": "Contact"
     },
     "fa": {
-      "clinicName": "کلینیک دندان شریفي",
-      "wordmark": "شریفي",
+      "clinicName": "کلینیک دندان شریفی",
+      "wordmark": "شریفی",
       "tagline": "کلینیک دندان",
       "nav": {
-        "home": "صفحه اصلي",
+        "home": "صفحه اصلی",
         "about": "درباره ما",
         "services": "خدمات",
         "contact": "تماس"
       },
-      "footerText": "یک وبسایت حرفه‌ ای و قابل اعتماد برای کلینیک دندان آمو در کندز، با ظرفیت توسعه به نوبت‌ دهی، محتوای سه زبان و نظرات مریضان.",
+      "footerText": "خدمات دندان‌پزشکی برای کودکان و بزرگسالان در کندز، زیر نظر داکتر محمدالله شریفی.",
       "copyright": "تمام حقوق محفوظ است.",
       "navigationHeading": "منو",
       "contactHeading": "تماس"
@@ -37,10 +37,10 @@
       "nav": {
         "home": "کور پاڼه",
         "about": "زموږ په اړه",
-        "services": "خد متو نه",
-        "contact": " اړیکه  "
+        "services": "خدمتونه",
+        "contact": "اړیکه"
       },
-      "footerText": "شریفي د غاښونو کلینیک، د ډاکټر محمدالله شریفي تر مشرۍ لاندې، په ویاړ سره په کندز، افغانستان کې لوړ معیار، ناروغ-محوره د غاښونو خدمتونه وړاندې کوي، او د عصري درملنې، هوساینې، او ډاډمنو موسکاوو لپاره ژمن دی.",
+      "footerText": "په کندز کې د ډاکټر محمدالله شریفي تر مشرۍ لاندې د ماشومانو او لویانو د غاښونو پاملرنه.",
       "copyright": "ټول حقونه خوندي دي.",
       "navigationHeading": "لارښوونه",
       "contactHeading": "اړیکه"

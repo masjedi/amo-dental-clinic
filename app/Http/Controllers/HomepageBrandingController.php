@@ -13,14 +13,14 @@ use Inertia\Response;
 
 class HomepageBrandingController
 {
-    private const NAVIGATION = ['home', 'about', 'services', 'contact'];
+    private const NAVIGATION = ['home', 'about', 'services', 'gallery', 'contact'];
 
     public function edit(): Response
     {
         $branding = HomepageBranding::findOrFail(1);
 
         return Inertia::render('Staff/Branding', [
-            'draft' => $branding->draft,
+            'draft' => HomepageBranding::withNavigation($branding->draft),
             'revision' => $branding->revision,
             'publishedRevision' => $branding->published_revision,
             'media' => fn () => MediaImage::library(),
@@ -73,7 +73,7 @@ class HomepageBrandingController
         }
 
         $content = $request->validate($rules, [
-            'links.*.url.any_of' => 'Enter an HTTP or HTTPS URL, or #home, #about, #services, or #contact.',
+            'links.*.url.any_of' => 'Enter an HTTP or HTTPS URL, or #home, #about, #services, #gallery, or #contact.',
         ]);
         $revision = (int) $content['revision'];
         unset($content['revision']);

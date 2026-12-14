@@ -1,3 +1,4 @@
+import { containedServiceImage } from "./servicePresentation";
 import {
   HeartPulse,
   ShieldPlus,
@@ -14,19 +15,19 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import chairImage from "./assets/images/chair.jpg";
-import childrenDentistryImage from "./assets/images/children-dentistry.jpg";
-import ceramicAestheticImage from "./assets/images/alignment-care.jpg";
-import deepCleaningImage from "./assets/images/deep-cleaning.jpg";
-import differentTeethImage from "./assets/images/different-teeth.jpg";
-import endpointPrecisionImage from "./assets/images/endpoint-precession.jpg";
-import grindersImage from "./assets/images/grinders.jpg";
+import chairImage from "./assets/images/optimized/chair.webp";
+import childrenDentistryImage from "./assets/images/optimized/children-dentistry.webp";
+import ceramicAestheticImage from "./assets/images/optimized/alignment-care.webp";
+import deepCleaningImage from "./assets/images/optimized/deep-cleaning.webp";
+import differentTeethImage from "./assets/images/optimized/different-teeth.webp";
+import endpointPrecisionImage from "./assets/images/optimized/endpoint-precession.webp";
+import grindersImage from "./assets/images/optimized/grinders.webp";
 import labImage from "./assets/images/Lab.avif";
-import alignmentCareImage from "./assets/images/alignment-care.jpg";
-import conservativeVeneerImage from "./assets/images/conservitive-veneer.jpg";
-import orthodancyImage from "./assets/images/orthodancy.jpg";
-import smileDetailingImage from "./assets/images/smile-detailing.jpg";
-import upperJawImage from "./assets/images/deep-cleaning.jpg";
+import alignmentCareImage from "./assets/images/optimized/alignment-care.webp";
+import conservativeVeneerImage from "./assets/images/optimized/conservitive-veneer.webp";
+import orthodancyImage from "./assets/images/optimized/orthodancy.webp";
+import smileDetailingImage from "./assets/images/optimized/smile-detailing.webp";
+import upperJawImage from "./assets/images/optimized/deep-cleaning.webp";
 
 export const translations = {
   en: {
@@ -39,39 +40,80 @@ export const translations = {
 
     navLinks: [
       { name: "Home", href: "#home" },
-      { name: "About", href: "#about" },
       { name: "Services", href: "#services" },
+      { name: "About", href: "#about" },
       { name: "Contact", href: "#contact" },
     ],
 
+    reviews: {
+      nav: "Reviews",
+      badge: "GOOGLE REVIEWS",
+      title: "What our patients say",
+      description: "A selection of patient reviews from Google.",
+      anonymous: "Anonymous",
+      ratingOnly: "Rating without a written review",
+      more: "Read more",
+      less: "Show less",
+      load: "Show more reviews",
+      loading: "Loading reviews…",
+      error: "Could not load more reviews. Please try again.",
+      read: "Read all reviews on Google",
+      write: "Write a Google review",
+    },
+
     ui: {
+      skip: "Skip to content",
+      call: "Call",
+      request: "Request a visit",
+      book: "Request this treatment",
+      hours: "Opening hours",
+      closed: "Closed",
+      directions: "Get directions",
+      close: "Close",
+      showAll: "View all treatments",
+      showLess: "Show fewer treatments",
+      consult: "General consultation",
+      service: "Treatment",
+      date: "Preferred date (optional)",
+      time: "Preferred time (Kabul)",
+      any: "Any available time",
+      continue: "Continue to WhatsApp",
+      intent: "Hello, I’d like to request an appointment.",
+      note: "Review the message in WhatsApp and send it to the clinic. Your appointment is booked only after the clinic confirms.",
+      privacy: "The link shares your selection with WhatsApp. Leave medical details out of your message. You can also call the clinic.",
+      invalid: "Choose a future time during opening hours.",
+      faq: "Before your visit",
+      questions: "Common questions",
+      faqItems: [
+        ["How do I request an appointment?", "Call the clinic or choose a treatment and send a request through WhatsApp. Wait for the clinic to confirm a time before you travel."],
+        ["What if I don’t know which treatment I need?", "Choose a general consultation. You can discuss your needs with the dentist at your visit."],
+        ["How can I check fees and payment options?", "Contact the clinic before your visit to ask about consultation fees, treatment estimates and accepted payment methods."],
+      ],
+      view: "View details",
+      gallery: "View photos",
+      slide: "Photo",
+      welcome: "Visiting for the first time? Ask the clinic what to bring when you confirm your appointment.",
       noServices: "Contact the clinic for information about current treatments.",
       whatsappUs: "WhatsApp Us",
       toggleTheme: "Toggle theme",
       toggleMenu: "Toggle menu",
       previousSlide: "Previous slide",
       nextSlide: "Next slide",
-      previousService: "Previous service",
-      nextService: "Next service",
-      bookConsultation: "Book a Consultation",
+      pauseSlides: "Pause slideshow",
+      playSlides: "Play slideshow",
+      bookConsultation: "Request a visit",
       exploreServices: "Explore Services",
-      featuredCare: "Featured Care",
-      dentalExperience: "Sharifi Dental Experience",
+      featuredCare: "Our approach",
+      dentalExperience: "Care for the whole family",
+      approachSummary: "We explain your options and help you choose the care that fits your needs.",
       dentalExperienceText:
-        "Elegant care, modern methods, and patient-centered treatment designed for healthy and confident smiles.",
-      liveCarousel: "Live carousel",
-      serviceNumber: "Service",
-      detail: "Detail",
-      signatureTreatment: "Signature treatment focus",
-      tailoredPathway: "Tailored treatment pathway",
-      bookThisService: "Book this service",
-      upNext: "Up next",
+        "From a child’s first visit to restoring a smile, our team helps you understand your options before treatment.",
       navigation: "Navigation",
       contact: "Contact",
       contactDeveloper: "Contact Developer",
+      backToTop: "Back to top",
       locationMap: "Location Map",
-      mapNote:
-        "This map can be updated with the clinic’s exact coordinates once you share the final pin.",
+      mapNote: "",
       allRightsReserved: "All rights reserved.",
       language: "Language",
       clinicAddress: "Clinic Address",
@@ -249,8 +291,7 @@ export const translations = {
           "Aesthetic refinement",
         ],
         image: ceramicAestheticImage,
-        imageClassName:
-          "object-contain bg-[linear-gradient(180deg,#f7efe8,#efe7df)] p-6 sm:p-8 drop-shadow-[0_18px_40px_rgba(0,0,0,0.18)] hover:scale-[1.01]",
+        imageClassName: containedServiceImage,
       },
       {
         title: "Composite veneers",
@@ -281,9 +322,9 @@ export const translations = {
     ],
 
     stats: [
-      { value: "13+", label: "Specialized services" },
-      { value: "2", label: "Clinic phone numbers" },
-      { value: "Family", label: "Friendly care" },
+      { value: "{count}", label: "Treatments" },
+      { value: "Kunduz", label: "Sherkat Street" },
+      { value: "All ages", label: "Family dentistry" },
     ],
 
     cardInfo: {
@@ -294,7 +335,7 @@ export const translations = {
       phone2: "+93 730627740",
       email: "mohammadullahsharifi68@gmail.com",
       location:
-        "Sherkat Street, opposite to 5 Start-Hotel, Above Eadi Zada Pharmacy",
+        "Sherkat Street, above Eadi Zada Pharmacy, opposite the Five Star Hotel",
       mapLabel: "Kunduz, Afghanistan",
       education: "MD in Stomatology",
       educationSource: "Kunduz University graduate",
@@ -306,29 +347,29 @@ export const translations = {
     },
 
     sections: {
-      heroBadge: "Professional Dental Care in Kunduz",
+      heroBadge: "Kunduz, Afghanistan",
 
       aboutBadge: "About Sharifi",
-      aboutTitle: "Modern dentistry rooted in trust, hygiene, and comfort",
+      aboutTitle: "Meet your dentist",
       aboutDescription:
         "Sharifi Dental Clinic in Kunduz is led by Dr. Mohammadullah Sharifi and focuses on quality dental treatment, patient comfort, and dependable care using modern techniques.",
       leadDentistText:
         "Dedicated to helping patients improve oral health, restore smile aesthetics, and receive dependable dental solutions in a calm, welcoming setting.",
 
       servicesBadge: "Services",
-      servicesTitle: "A more curated way to explore the clinic's treatments",
+      servicesTitle: "Find a treatment",
       servicesDescription:
-        "The service wall has been transformed into a guided carousel so patients can focus on one treatment at a time without a long, repetitive scroll.",
+        "Choose a treatment to see what it involves and request an appointment.",
       activeServiceCardText:
-        "Precision-led dental care with modern techniques, cleaner finishes, and a calm patient experience.",
+        "Unsure which treatment you need? Start with a consultation.",
 
       contactBadge: "Contact",
-      contactTitle: "Visit or contact Sharifi Dental Clinic",
+      contactTitle: "Visit the clinic",
       contactDescription:
-        "The clinic card details have been used here so you can later fine-tune the exact map pin or update the email address if needed.",
+        "Call or message us on WhatsApp to arrange a visit or ask about a treatment.",
 
       footerText:
-        "Sharifi Dental Clinic, led by Dr. Mohammadullah Sharifi, proudly offers exceptional, patient-focused dental care in Kunduz, Afghanistan, with a commitment to modern treatment, comfort, and confident smiles.",
+        "Dental care for children and adults in Kunduz, led by Dr. Mohammadullah Sharifi.",
     },
   },
 
@@ -341,39 +382,81 @@ export const translations = {
     },
 
     navLinks: [
-      { name: "صفحه اصلي", href: "#home" },
-      { name: "درباره ما", href: "#about" },
+      { name: "صفحه اصلی", href: "#home" },
       { name: "خدمات", href: "#services" },
+      { name: "درباره ما", href: "#about" },
       { name: "تماس", href: "#contact" },
     ],
 
+    reviews: {
+      nav: "نظرات",
+      badge: "نظرات گوگل",
+      title: "مریضان ما چه می‌گویند؟",
+      description: "گزیده‌ای از نظرات مریضان در گوگل.",
+      anonymous: "ناشناس",
+      ratingOnly: "امتیاز بدون نظر کتبی",
+      more: "ادامه مطلب",
+      less: "نمایش کمتر",
+      load: "نمایش نظرات بیشتر",
+      loading: "در حال بارگذاری نظرات…",
+      error: "نظرات بیشتر بارگذاری نشد. لطفاً دوباره کوشش کنید.",
+      read: "همه نظرات را در گوگل بخوانید",
+      write: "در گوگل نظر بدهید",
+    },
+
     ui: {
+      skip: "رفتن به محتوای اصلی",
+      call: "تماس",
+      request: "درخواست نوبت",
+      book: "درخواست نوبت برای این خدمت",
+      hours: "ساعات کاری",
+      closed: "تعطیل",
+      directions: "مسیریابی",
+      close: "بستن",
+      showAll: "نمایش تمام خدمات",
+      showLess: "نمایش کمتر",
+      consult: "مشاوره عمومی",
+      service: "خدمت",
+      date: "تاریخ دلخواه (اختیاری)",
+      time: "ساعت دلخواه به وقت کابل",
+      any: "هر وقت خالی",
+      continue: "ادامه در واتساپ",
+      intent: "سلام، می‌خواهم برای مراجعه به کلینیک نوبت بگیرم.",
+      note: "پیام را در واتساپ بررسی کنید و به کلینیک بفرستید. نوبت شما پس از تأیید کلینیک قطعی می‌شود.",
+      privacy: "با باز کردن لینک، انتخاب شما با واتساپ شریک می‌شود. جزئیات صحی را در پیام ننویسید. می‌توانید به کلینیک زنگ بزنید.",
+      invalid: "لطفاً زمانی در آینده و در ساعات کاری انتخاب کنید.",
+      faq: "پیش از مراجعه",
+      questions: "پرسش‌های متداول",
+      faqItems: [
+        ["چگونه نوبت بگیرم؟", "تماس بگیرید یا خدمت مورد نظر را انتخاب کرده و درخواست خود را در واتساپ بفرستید. پیش از مراجعه منتظر تأیید کلینیک باشید."],
+        ["اگر ندانم به کدام تداوی نیاز دارم چه کنم؟", "مشاوره عمومی را انتخاب کنید. هنگام مراجعه می‌توانید با داکتر مشوره کنید."],
+        ["چگونه از هزینه و روش پرداخت آگاه شوم؟", "پیش از مراجعه برای معلومات دربارهٔ هزینهٔ معاینه، هزینهٔ تخمینی تداوی و روش‌های پرداخت با کلینیک تماس بگیرید."],
+      ],
+      view: "مشاهده جزئیات",
+      gallery: "دیدن عکس‌ها",
+      slide: "عکس",
+      welcome: "اگر برای اولین بار مراجعه می‌کنید، هنگام تأیید نوبت از کلینیک بپرسید چه چیزهایی همراه بیاورید.",
       noServices: "برای معلومات درباره تداوی‌های موجود، با کلینیک تماس بگیرید.",
       whatsappUs: "واتساپ ما",
       toggleTheme: "تغییر حالت روشن و تیره",
       toggleMenu: "باز و بسته کردن منو",
       previousSlide: "سلاید قبلی",
       nextSlide: "سلاید بعدی",
-      previousService: "خدمت قبلی",
-      nextService: "خدمت بعدی",
-      bookConsultation: "وقت مشاوره",
+      pauseSlides: "توقف نمایش خودکار تصاویر",
+      playSlides: "شروع نمایش خودکار تصاویر",
+      bookConsultation: "درخواست نوبت",
       exploreServices: "مشاهده خدمات",
-      featuredCare: "خدمات ویژه",
-      dentalExperience: "تجربه کلینیک دندان شریفي",
+      featuredCare: "شیوهٔ کار ما",
+      dentalExperience: "مراقبت از دندان‌های تمام اعضای خانواده",
+      approachSummary: "گزینه‌های تداوی را توضیح می‌دهیم تا با آگاهی انتخاب کنید.",
       dentalExperienceText:
-        "مراقبت حرفه‌ای، روش‌های مدرن و تداوي مریض محور برای لبخند سالم و با اعتمادبه‌نفس.",
-      liveCarousel: "نمایش زنده",
-      serviceNumber: "خدمت",
-      detail: "جزئیات",
-      signatureTreatment: "تمرکز ویژه تداوي",
-      tailoredPathway: "مسیر تداوي متناسب",
-      bookThisService: "وقت این خدمت",
-      upNext: "بعدی",
+        "از نخستین معاینهٔ کودک تا ترمیم دندان، پیش از تداوی گزینه‌های موجود را با شما در میان می‌گذاریم.",
       navigation: "منو",
       contact: "تماس",
       contactDeveloper: "با طراح این ویبسایت به تماس شوید",
+      backToTop: "بازگشت به بالای صفحه",
       locationMap: "نقشه موقعیت",
-      mapNote: "ادرس دقیق کلینیک دندان آمو را درین نقشه دنبال کنید",
+      mapNote: "",
       allRightsReserved: "تمام حقوق محفوظ است.",
       language: "زبان",
       clinicAddress: "آدرس کلینیک",
@@ -387,7 +470,7 @@ export const translations = {
     },
 
     logo: {
-      title: "شریفي",
+      title: "شریفی",
       subtitle: "کلینیک دندان",
     },
 
@@ -515,8 +598,7 @@ export const translations = {
           "ونیرهای سرامیکی برای بهبود رنگ، تناسب و هماهنگی لبخند جلویی با نمایی لوکس طراحی می‌شوند.",
         highlights: ["نمای باکیفیت", "تناسب لبخند", "اصلاح زیبایی"],
         image: ceramicAestheticImage,
-        imageClassName:
-          "object-contain bg-[linear-gradient(180deg,#f7efe8,#efe7df)] p-6 sm:p-8 drop-shadow-[0_18px_40px_rgba(0,0,0,0.18)] hover:scale-[1.01]",
+        imageClassName: containedServiceImage,
       },
       {
         title: "ونیر کامپوزیتی",
@@ -539,20 +621,20 @@ export const translations = {
     ],
 
     stats: [
-      { value: "13+", label: "خدمات تخصصی" },
-      { value: "2", label: "شماره تماس کلینیک" },
-      { value: "خانوادگی", label: "مراقبت دوستانه" },
+      { value: "{count}", label: "خدمت" },
+      { value: "کندز", label: "سرک شرکت" },
+      { value: "تمام سنین", label: "دندان‌پزشکی خانواده" },
     ],
 
     cardInfo: {
-      clinicName: "کلینیک دندان شریفي",
+      clinicName: "کلینیک دندان شریفی",
       doctorName: "داکتر محمدالله شریفی ",
       doctorAltName: "شریفی ",
       whatsapp: "0744547411",
       phone2: "0730627740",
       email: "mohammadullahsharifi68@gmail.com",
-      location: "سرک شرکت، مقابل هوتل ۵ ستاره، بالای دواخانه عیدی‌ زاده",
-      mapLabel: "بندر کابل کوچه غرض بیگي شهر کندز، افغانستان",
+      location: "سرک شرکت، مقابل هوتل پنج ستاره، بالای دواخانهٔ عیدی‌زاده",
+      mapLabel: "کندز، افغانستان",
       education: "دکتر طب ستوماتولوژی",
       educationSource:
         "فارغ پوهنتون کندز، کار کرده شده در شفاخانه دولتي میوند کابل",
@@ -563,29 +645,29 @@ export const translations = {
     },
 
     sections: {
-      heroBadge: "مراقبت حرفه‌ای دندان در کندز",
+      heroBadge: "کندز، افغانستان",
 
-      aboutBadge: "درباره شریفي",
-      aboutTitle: "تداوي مدرن دندان بر اساس اعتماد، صحت و راحتی",
+      aboutBadge: "درباره شریفی",
+      aboutTitle: "با داکتر خود آشنا شوید",
       aboutDescription:
-        "کلینیک دندان آمو در کندز تحت مدیریت داکتر محمدالله شریفی فعالیت میکند، و بر تداوي باکیفیت، راحتی مریض، و مراقبت قابل اعتماد با استفاده از روش‌ های مدرن تمرکز دارد.",
+        "کلینیک دندان شریفی در کندز زیر نظر داکتر محمدالله شریفی فعالیت می‌کند. هدف ما تداوی باکیفیت در محیطی پاک و آرام است.",
       leadDentistText:
         "متعهد به کمک به مریضان برای بهبود سلامت دهان و دندان، بازگرداندن زیبایی لبخند و دریافت راهکارهای قابل اعتماد تداوي دندان در محیطی آرام و خوشایند.",
 
       servicesBadge: "خدمات",
-      servicesTitle: "روش حرفه‌ ای‌ تر برای مشاهده خدمات کلینیک",
+      servicesTitle: "خدمات دندان‌پزشکی",
       servicesDescription:
-        "بخش خدمات به یک کاروسل هدایت‌ شده تبدیل شده تا مریضان بتوانند هر بار روی یک خدمت تمرکز کنند، بدون اسکرول طولانی و تکراری.",
+        "برای آشنایی با هر خدمت و درخواست نوبت، آن را انتخاب کنید.",
       activeServiceCardText:
-        "مراقبت دندان‌ پزشکی مبتنی بر دقت با تکنیک‌ های مدرن، نتیجه پاک‌تر و تجربه‌ای آرام برای بیمار.",
+        "نمی‌دانید به کدام تداوی نیاز دارید؟ با مشاوره شروع کنید.",
 
       contactBadge: "تماس",
-      contactTitle: "به کلینیک دندان شریفي مراجعه کنید یا تماس بگیرید",
+      contactTitle: "مراجعه به کلینیک",
       contactDescription:
-        "جزئیات کارت کلینیک در این بخش استفاده شده تا بعداً بتوانید موقعیت دقیق نقشه یا آدرس ایمیل را در صورت نیاز به‌روزرسانی کنید.",
+        "برای گرفتن نوبت یا پرسش دربارهٔ تداوی، تماس بگیرید یا در واتساپ پیام بفرستید.",
 
       footerText:
-        "یک وبسایت حرفه‌ ای و قابل اعتماد برای کلینیک دندان آمو در کندز، با ظرفیت توسعه به نوبت‌ دهی، محتوای سه زبان و نظرات مریضان.",
+        "خدمات دندان‌پزشکی برای کودکان و بزرگسالان در کندز، زیر نظر داکتر محمدالله شریفی.",
     },
   },
 
@@ -599,38 +681,80 @@ export const translations = {
 
     navLinks: [
       { name: "کور پاڼه", href: "#home" },
+      { name: "خدمتونه", href: "#services" },
       { name: "زموږ په اړه", href: "#about" },
-      { name: "خد متو نه", href: "#services" },
-      { name: " اړیکه  ", href: "#contact" },
+      { name: "اړیکه", href: "#contact" },
     ],
 
+    reviews: {
+      nav: "نظرونه",
+      badge: "د ګوګل نظرونه",
+      title: "زموږ ناروغان څه وایي؟",
+      description: "په ګوګل کې زموږ د ناروغانو غوره شوي نظرونه.",
+      anonymous: "بې نومه",
+      ratingOnly: "له لیکلي نظر پرته نمرې",
+      more: "نور ولولئ",
+      less: "لږ وښایئ",
+      load: "نور نظرونه وښایئ",
+      loading: "نظرونه راوړل کېږي…",
+      error: "نور نظرونه ترلاسه نه شول. مهرباني وکړئ بیا هڅه وکړئ.",
+      read: "ټول نظرونه په ګوګل کې ولولئ",
+      write: "په ګوګل کې خپل نظر ولیکئ",
+    },
+
     ui: {
+      skip: "اصلي منځپانګې ته لاړ شئ",
+      call: "زنګ",
+      request: "وخت وغواړئ",
+      book: "د دې خدمت لپاره وخت وغواړئ",
+      hours: "کاري ساعتونه",
+      closed: "تړلی",
+      directions: "لار ومومئ",
+      close: "تړل",
+      showAll: "ټول خدمتونه وګورئ",
+      showLess: "لږ وښایئ",
+      consult: "عمومي مشوره",
+      service: "خدمت",
+      date: "د خوښې نېټه (اختیاري)",
+      time: "د خوښې وخت د کابل په وخت",
+      any: "هر خالي وخت",
+      continue: "په واټساپ کې دوام ورکړئ",
+      intent: "سلام، غواړم کلینیک ته د راتګ لپاره وخت واخلم.",
+      note: "پیغام په واټساپ کې وګورئ او کلینیک ته یې واستوئ. وخت مو د کلینیک له تایید وروسته ټاکل کېږي.",
+      privacy: "د لینک په پرانیستلو سره ستاسو ټاکنه له واټساپ سره شریکېږي. روغتیايي معلومات په پیغام کې مه لیکئ. کلینیک ته زنګ هم وهلی شئ.",
+      invalid: "په کاري ساعتونو کې راتلونکی وخت وټاکئ.",
+      faq: "له راتګ مخکې",
+      questions: "عامې پوښتنې",
+      faqItems: [
+        ["څنګه وخت واخلم؟", "کلینیک ته زنګ ووهئ یا خدمت وټاکئ او په واټساپ کې غوښتنه واستوئ. له راتګ مخکې د کلینیک تایید ته انتظار وکړئ."],
+        ["که نه پوهېږم کومې درملنې ته اړتیا لرم، څه وکړم؟", "عمومي مشوره وټاکئ. د لیدنې پر مهال له ډاکټر سره خبرې کولی شئ."],
+        ["د لګښت او پیسو ورکولو په اړه څنګه معلومات ترلاسه کړم؟", "له راتګ مخکې د معاینې د فیس، د درملنې د اټکلي لګښت او د پیسو ورکولو د لارو په اړه له کلینیک سره اړیکه ونیسئ."],
+      ],
+      view: "نور معلومات",
+      gallery: "انځورونه وګورئ",
+      slide: "انځور",
+      welcome: "که لومړی ځل راځئ، د وخت د تایید پر مهال له کلینیک څخه وپوښتئ چې څه له ځان سره راوړئ.",
       noServices: "د شته درملنو په اړه د معلوماتو لپاره له کلینیک سره اړیکه ونیسئ.",
       whatsappUs: "په واټساپ اړیکه",
       toggleTheme: "د رڼا او تیاره حالت بدلول",
       toggleMenu: "مینو پرانیستل او تړل",
-      previousSlide: "مخکینی سلا یډ",
-      nextSlide: "راتلو نکي سلا یډ",
-      previousService: "مخکینی خدمت",
-      nextService: "راتلونکی خدمت",
-      bookConsultation: "د مشوري وخت وټاکي",
-      exploreServices: "خد متو نه وګورئ",
-      featuredCare: "ځانګړې پاملرنه",
-      dentalExperience: "د شريفي د غاښونو کلینیک تجربه",
+      previousSlide: "مخکینی سلایډ",
+      nextSlide: "راتلونکی سلایډ",
+      pauseSlides: "د انځورونو اتومات ښودل ودروئ",
+      playSlides: "د انځورونو اتومات ښودل پیل کړئ",
+      bookConsultation: "وخت وغواړئ",
+      exploreServices: "خدمتونه وګورئ",
+      featuredCare: "زموږ تګلاره",
+      dentalExperience: "د ټولې کورنۍ د غاښونو پاملرنه",
+      approachSummary: "د درملنې لارې درته تشریح کوو، څو په ډاډ سره غوره لاره وټاکئ.",
       dentalExperienceText:
-        "مسلکي پاملرنه، عصري لارې او د ناروغ پر بنسټ درملنه. د سالم او ډاډمني موسکا لپاره.",
-      liveCarousel: "ژوندۍ ننداره",
-      serviceNumber: "خدمت",
-      detail: "جزئیات",
-      signatureTreatment: "د ځانګړي درملنې تمرکز",
-      tailoredPathway: "ستاسو لپاره یوه د درملني مناسبه لاره",
-      bookThisService: "د مشوري وخت وټاکي",
-      upNext: "راتلونکی",
+        "د ماشوم له لومړۍ معاینې تر د غاښونو ترمیم پورې، له درملنې مخکې د شته لارو په اړه درسره خبرې کوو.",
       navigation: "لارښوونه",
       contact: "اړیکه",
       contactDeveloper: "له جوړوونکي سره اړیکه",
-      locationMap: "د پتي څکښت یا نقشه",
-      mapNote: "د دي نقشي له لاري د آمو کلینیک دقیقه پته تر لاسه کړي.",
+      backToTop: "د پاڼې سر ته ستنېدل",
+      locationMap: "د کلینیک نقشه",
+      mapNote: "",
       allRightsReserved: "ټول حقونه خوندي دي.",
       language: "ژبه",
       clinicAddress: "د کلینیک پته",
@@ -772,8 +896,7 @@ export const translations = {
           "سرامیک وینیر د رنګ، تناسب او د مخکینۍ موسکا د همغږۍ د ښه کولو لپاره په لوړه کچه طرحه کېږي.",
         highlights: ["لوړه پایله", "د موسکا تناسب", "ښکلايي اصلاح"],
         image: ceramicAestheticImage,
-        imageClassName:
-          "object-contain bg-[linear-gradient(180deg,#f7efe8,#efe7df)] p-6 sm:p-8 drop-shadow-[0_18px_40px_rgba(0,0,0,0.18)] hover:scale-[1.01]",
+        imageClassName: containedServiceImage,
       },
       {
         title: "کامپوزیټ وینیر",
@@ -796,9 +919,9 @@ export const translations = {
     ],
 
     stats: [
-      { value: "13+", label: "تخصصي خدمتونه" },
-      { value: "2", label: "د کلینیک د اړیکې شمېرې" },
-      { value: "کورنۍ", label: "دوستانه پاملرنه" },
+      { value: "{count}", label: "خدمتونه" },
+      { value: "کندز", label: "د شرکت سړک" },
+      { value: "ټول عمرونه", label: "د کورنۍ د غاښونو ساتنه" },
     ],
 
     cardInfo: {
@@ -820,29 +943,29 @@ export const translations = {
     },
 
     sections: {
-      heroBadge: "په کندز کې مسلکي د غاښونو پاملرنه",
+      heroBadge: "کندز، افغانستان",
 
       aboutBadge: "د کلینیک په اړه",
-      aboutTitle: "عصري د غاښونو درملنه چې پر باور، نظافت او آرامۍ ولاړه ده",
+      aboutTitle: "له خپل ډاکټر سره وپېژنئ",
       aboutDescription:
-        "شریفي د غاښونو کلینیک، د ډاکټر محمدالله شریفي تر مشرۍ لاندې، په ویاړ سره په کندز، افغانستان کې لوړ معیار، ناروغ-محوره د غاښونو خدمتونه وړاندې کوي، او د عصري درملنې، هوساینې، او ډاډمنو موسکاوو لپاره ژمن دی.",
+        "په کندز کې د ډاکټر محمدالله شریفي تر مشرۍ لاندې د ماشومانو او لویانو د غاښونو پاملرنه.",
       leadDentistText:
         "ژمن دی چې له ناروغانو سره د خولې روغتیا په ښه کولو، د موسکا ښکلا بېرته راګرځولو او باوري حللارو په برابرولو کې مرسته وکړي.",
 
       servicesBadge: "خدمتونه",
-      servicesTitle: "د کلینیک د خدمتونو د لیدو لپاره یوه لا ښه منظمه لاره",
+      servicesTitle: "د غاښونو درملنه",
       servicesDescription:
-        "د خدمتونو برخه په لارښود لرونکي کاروسل بدله شوې څو ناروغان وکولای شي په یو وخت کې پر یوه خدمت تمرکز وکړي.",
+        "د نورو معلوماتو او وخت اخیستلو لپاره یو خدمت وټاکئ.",
       activeServiceCardText:
-        "دقیق، عصري او آرامه د غاښونو پاملرنه د پاکو پایلو او ښه ناروغ تجربه سره.",
+        "نه پوهېږئ کومې درملنې ته اړتیا لرئ؟ په مشوره پیل وکړئ.",
 
       contactBadge: "اړیکه",
-      contactTitle: "د شريفي د غاښونو کلینیک ته مراجعه وکړئ یا اړیکه ونیسئ",
+      contactTitle: "کلینیک ته راشئ",
       contactDescription:
-        "د کلینیک معلومات دلته کارول شوي، څو وروسته وکولای شئ دقیق نقشه یا برېښنالیک نوي کړئ.",
+        "د وخت اخیستلو یا د درملنې په اړه د پوښتنو لپاره زنګ ووهئ یا په واټساپ کې پیغام راولېږئ.",
 
       footerText:
-        "شریفي د غاښونو کلینیک، د ډاکټر محمدالله شریفي تر مشرۍ لاندې، په ویاړ سره په کندز، افغانستان کې لوړ معیار، ناروغ-محوره د غاښونو خدمتونه وړاندې کوي، او د عصري درملنې، هوساینې، او ډاډمنو موسکاوو لپاره ژمن دی.",
+        "په کندز کې د ډاکټر محمدالله شریفي تر مشرۍ لاندې د ماشومانو او لویانو د غاښونو پاملرنه.",
     },
   },
 };

@@ -9,6 +9,7 @@ class HomepageHistory extends Model
     public const SECTIONS = [
         'hero' => HomepageHero::class,
         'about' => HomepageAbout::class,
+        'gallery' => HomepageGallery::class,
         'services' => HomepageServices::class,
         'contact' => HomepageContact::class,
         'branding' => HomepageBranding::class,

@@ -9,4 +9,4 @@ export const serviceIcons = {
 };
 
 export const containedServiceImage =
-  "object-contain bg-[linear-gradient(180deg,#f7efe8,#efe7df)] p-6 sm:p-8 drop-shadow-[0_18px_40px_rgba(0,0,0,0.18)] hover:scale-[1.01]";
+  "service-illustration object-contain p-6 sm:p-8 hover:scale-[1.01]";

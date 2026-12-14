@@ -1,0 +1,110 @@
+{
+  "treatments": {
+    "HeartPulse": {
+      "slug": "gum-care",
+      "category": "general"
+    },
+    "ShieldPlus": {
+      "slug": "dental-fillings",
+      "category": "general"
+    },
+    "Smile": {
+      "slug": "dentures",
+      "category": "specialized"
+    },
+    "Wrench": {
+      "slug": "tooth-extractions",
+      "category": "general"
+    },
+    "Stethoscope": {
+      "slug": "root-canal-treatment",
+      "category": "specialized"
+    },
+    "Baby": {
+      "slug": "pediatric-dentistry",
+      "category": "general"
+    },
+    "Wand2": {
+      "slug": "teeth-whitening",
+      "category": "cosmetic"
+    },
+    "Droplets": {
+      "slug": "dental-cleaning",
+      "category": "general"
+    },
+    "ScanLine": {
+      "slug": "orthodontics",
+      "category": "specialized"
+    },
+    "Gem": {
+      "slug": "tooth-gems",
+      "category": "cosmetic"
+    },
+    "Palette": {
+      "slug": "ceramic-veneers",
+      "category": "cosmetic"
+    },
+    "BadgeCheck": {
+      "slug": "composite-veneers",
+      "category": "cosmetic"
+    },
+    "ShieldCheck": {
+      "slug": "crowns",
+      "category": "specialized"
+    }
+  },
+  "gallery": {
+    "copy": {
+      "en": {
+        "title": "Clinic gallery",
+        "description": "Explore the treatment space, meet the team and take a closer look at dental care."
+      },
+      "fa": {
+        "title": "گالری کلینیک",
+        "description": "با فضای تداوی، تیم کلینیک و مراقبت از دندان‌ها بیشتر آشنا شوید."
+      },
+      "ps": {
+        "title": "د کلینیک انځورونه",
+        "description": "د درملنې ځای، زموږ ډله او د غاښونو د پاملرنې انځورونه وګورئ."
+      }
+    },
+    "photos": [
+      {
+        "path": "Lab.avif",
+        "category": "clinic",
+        "captions": {
+          "en": "Treatment room",
+          "fa": "اتاق تداوی",
+          "ps": "د درملنې خونه"
+        }
+      },
+      {
+        "path": "doctor-image.png",
+        "category": "team",
+        "captions": {
+          "en": "Dr. Mohammadullah Sharifi",
+          "fa": "داکتر محمدالله شریفی",
+          "ps": "ډاکټر محمدالله شریفي"
+        }
+      },
+      {
+        "path": "chair.jpg",
+        "category": "clinic",
+        "captions": {
+          "en": "Dental chair",
+          "fa": "یونت دندان",
+          "ps": "د غاښونو څوکۍ"
+        }
+      },
+      {
+        "path": "deep-cleaning.jpg",
+        "category": "education",
+        "captions": {
+          "en": "Dental model",
+          "fa": "مدل دندان‌ها",
+          "ps": "د غاښونو ماډل"
+        }
+      }
+    ]
+  }
+}

@@ -2,21 +2,21 @@
   "copy": {
     "en": {
       "badge": "Services",
-      "title": "A more curated way to explore the clinic's treatments",
-      "description": "The service wall has been transformed into a guided carousel so patients can focus on one treatment at a time without a long, repetitive scroll.",
-      "featuredText": "Precision-led dental care with modern techniques, cleaner finishes, and a calm patient experience."
+      "title": "Find a treatment",
+      "description": "Choose a treatment to see what it involves and request an appointment.",
+      "featuredText": "Unsure which treatment you need? Start with a consultation."
     },
     "fa": {
       "badge": "خدمات",
-      "title": "روش حرفه‌ ای‌ تر برای مشاهده خدمات کلینیک",
-      "description": "بخش خدمات به یک کاروسل هدایت‌ شده تبدیل شده تا مریضان بتوانند هر بار روی یک خدمت تمرکز کنند، بدون اسکرول طولانی و تکراری.",
-      "featuredText": "مراقبت دندان‌ پزشکی مبتنی بر دقت با تکنیک‌ های مدرن، نتیجه پاک‌تر و تجربه‌ای آرام برای بیمار."
+      "title": "خدمات دندان‌پزشکی",
+      "description": "برای آشنایی با هر خدمت و درخواست نوبت، آن را انتخاب کنید.",
+      "featuredText": "نمی‌دانید به کدام تداوی نیاز دارید؟ با مشاوره شروع کنید."
     },
     "ps": {
       "badge": "خدمتونه",
-      "title": "د کلینیک د خدمتونو د لیدو لپاره یوه لا ښه منظمه لاره",
-      "description": "د خدمتونو برخه په لارښود لرونکي کاروسل بدله شوې څو ناروغان وکولای شي په یو وخت کې پر یوه خدمت تمرکز وکړي.",
-      "featuredText": "دقیق، عصري او آرامه د غاښونو پاملرنه د پاکو پایلو او ښه ناروغ تجربه سره."
+      "title": "د غاښونو درملنه",
+      "description": "د نورو معلوماتو او وخت اخیستلو لپاره یو خدمت وټاکئ.",
+      "featuredText": "نه پوهېږئ کومې درملنې ته اړتیا لرئ؟ په مشوره پیل وکړئ."
     }
   },
   "services": [

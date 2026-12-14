@@ -45,12 +45,13 @@ class HomepageHeroController
             $copy = "copy.$language";
             $slide = "slides.*.copy.$language";
             $rules += [
-                $copy => ['required', 'array:badge,primaryAction,secondaryAction,featuredLabel,featuredTitle,featuredText,stats'],
+                $copy => ['required', 'array:badge,primaryAction,secondaryAction,featuredLabel,featuredTitle,homeSummary,featuredText,stats'],
                 "$copy.badge" => ['required', 'string', 'max:100'],
                 "$copy.primaryAction" => ['required', 'string', 'max:60'],
                 "$copy.secondaryAction" => ['required', 'string', 'max:60'],
                 "$copy.featuredLabel" => ['required', 'string', 'max:60'],
                 "$copy.featuredTitle" => ['required', 'string', 'max:120'],
+                "$copy.homeSummary" => ['nullable', 'string', 'max:90'],
                 "$copy.featuredText" => ['required', 'string', 'max:500'],
                 "$copy.stats" => ['required', 'array', 'list', 'size:3'],
                 "$copy.stats.*" => ['required', 'array:value,label'],

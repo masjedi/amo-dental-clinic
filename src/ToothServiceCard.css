@@ -1,0 +1,163 @@
+@media (40rem <= width < 64rem) {
+  .treatment-grid > .tooth-card:nth-child(3):last-child {
+    grid-column: 1 / -1;
+    width: 50%;
+  }
+}
+
+.tooth-card {
+  width: 100%;
+  max-width: 27.5rem;
+  justify-self: center;
+  container-type: inline-size;
+}
+.tooth-card .tooth-shell {
+  position: relative;
+  transition: transform .3s ease;
+}
+
+.treatment-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url("./assets/tooth-enamel.svg") center / cover no-repeat, var(--enamel-paint);
+  background-blend-mode: luminosity;
+  color: var(--navy);
+  text-align: center;
+}
+
+.tooth-icon, .tooth-category, .tooth-heading, .tooth-divider, .tooth-arrow {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tooth-icon {
+  top: 27%;
+  width: 27%;
+  height: 20.5%;
+  color: var(--enamel-depth);
+}
+.tooth-icon::before {
+  content: "";
+  position: absolute;
+  inset: 11% -2% 5% 1%;
+  background: linear-gradient(120deg, var(--enamel-tint), var(--enamel-light));
+  border-radius: 45% 60% 49% 44% / 60% 58% 47% 49%;
+  transform: rotate(6deg);
+}
+.tooth-icon svg {
+  position: relative;
+  width: 63%;
+  height: 69%;
+  filter: drop-shadow(0 .7cqi .55cqi var(--enamel-shadow));
+}
+.tooth-icon .dental-chair { width: 100%; height: 100%; }
+
+.tooth-category {
+  top: 43%;
+  width: max-content;
+  max-width: 66%;
+  padding: .6cqi 2.9cqi;
+  gap: 1.3cqi;
+  font-size: max(.75rem, 3.35cqi);
+  font-weight: 600;
+  line-height: 1.35;
+  background: linear-gradient(var(--enamel-light), var(--enamel-tint));
+  box-shadow: inset 0 1px 1px white, 0 .35cqi .75cqi var(--rim-shade);
+  color: var(--teal);
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+.tooth-category svg { flex: none; width: 1.26em; height: 1.26em; }
+.tooth-category span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tooth-heading {
+  top: 53.7%;
+  width: 65%;
+  height: 14.6%;
+}
+.tooth-heading h3 {
+  font-size: max(1rem, 5.18cqi);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.tooth-heading [data-size="medium"], .tooth-heading [data-size="long"] {
+  font-size: max(.875rem, 4.25cqi);
+  -webkit-line-clamp: 3;
+}
+.tooth-heading [data-size="long"] { font-size: max(.875rem, 3.9cqi); }
+.tooth-heading:dir(rtl) h3 { letter-spacing: normal; line-height: 1.35; }
+.tooth-heading:dir(rtl) [data-size="medium"], .tooth-heading:dir(rtl) [data-size="long"] {
+  font-size: max(.875rem, 3.85cqi);
+  line-height: 1.25;
+}
+.tooth-divider {
+  top: 62.8%;
+  width: 11%;
+  height: max(2px, .64cqi);
+  background: var(--teal);
+  border-radius: 100px;
+}
+.tooth-arrow {
+  top: 71%;
+  width: 10%;
+  aspect-ratio: 1;
+  border: max(2px, .56cqi) solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--enamel-depth), var(--navy) 82%);
+  box-shadow: 0 .55cqi 0 var(--mint), 0 var(--arrow-offset, 1.25cqi) 1.65cqi var(--enamel-shadow), inset 0 2px 3px var(--mint);
+  color: #fff;
+  transition: scale .25s, box-shadow .25s;
+}
+.dark .tooth-arrow {
+  border-color: var(--enamel-depth);
+  background: linear-gradient(160deg, var(--enamel-tint), var(--mint) 82%);
+  color: var(--navy);
+}
+.tooth-arrow svg { width: 57%; height: 57%; }
+.tooth-arrow:dir(rtl) svg { transform: rotate(180deg); }
+@container (width < 24rem) {
+  .tooth-icon { top: 25%; }
+  .tooth-category { top: 40%; }
+  .tooth-heading { top: 52.7%; }
+  .tooth-divider { top: 63.4%; }
+}
+@container (width < 20rem) {
+  .tooth-heading:dir(rtl) [data-size="long"] { -webkit-line-clamp: 2; }
+}
+.treatment-card:focus-visible .tooth-arrow {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tooth-card::before { transition: opacity .3s, scale .3s; }
+  .tooth-card:has(.treatment-card:hover)::before {
+    opacity: .62;
+    scale: .9;
+  }
+  .tooth-shell:has(.treatment-card:hover) {
+    transform: perspective(850px) translateY(-9px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition-duration: .14s;
+  }
+  .treatment-card:hover .tooth-arrow {
+    scale: 1.09;
+    --arrow-offset: 1.65cqi;
+  }
+}
+@media (forced-colors: active) {
+  .treatment-card { background: Canvas; }
+  .treatment-card .tooth-arrow { border-color: LinkText; }
+  .treatment-card:focus-visible .tooth-arrow { outline-color: Highlight; }
+}

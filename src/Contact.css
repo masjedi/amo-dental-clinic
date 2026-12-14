@@ -1,0 +1,167 @@
+.contact-page {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2rem, 3.5vw, 3.75rem) clamp(4rem, 7vw, 7rem);
+  background: radial-gradient(ellipse 52% 66% at 82% 56%, var(--mist), transparent);
+}
+.contact-page:dir(rtl) {
+  background-image: radial-gradient(ellipse 52% 66% at 18% 56%, var(--mist), transparent);
+}
+.contact-curves {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  width: 100%;
+  height: clamp(8rem, 19vw, 19rem);
+  fill: var(--mint);
+  opacity: .1;
+  pointer-events: none;
+}
+.contact-curves:dir(rtl) { scale: -1 1; }
+.contact-curves path:last-child { fill: var(--teal); opacity: .45; }
+
+.contact-layout {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+.contact-intro .clinic-body { max-width: 43ch; text-wrap: pretty; }
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block: 1.625rem 2rem;
+}
+.contact-actions a { min-height: 3.25rem; }
+.contact-actions .clinic-primary { box-shadow: 0 5px 14px var(--shadow); }
+.contact-actions .clinic-secondary {
+  background: linear-gradient(135deg, var(--surface), var(--mist));
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--surface));
+}
+.contact-actions .clinic-secondary:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 5px 14px var(--hover);
+}
+.contact-actions svg, .contact-map-header svg, .contact-email svg { flex: none; }
+
+.contact-details {
+  --icon-size: 2.875rem;
+  --icon-gap: 1rem;
+  line-height: 1.65;
+}
+.contact-details > div {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
+  padding-inline-start: calc(var(--icon-size) + var(--icon-gap));
+}
+.contact-details > div:last-child { padding-bottom: 0; }
+.contact-details dt { font-weight: 600; margin-bottom: .25rem; }
+.contact-details dt svg {
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  padding: .75rem;
+  stroke-width: 1.7;
+  color: var(--accent);
+  background: linear-gradient(135deg, var(--mist), var(--hover));
+  border-radius: 50%;
+}
+.contact-details dd { color: var(--muted); font-size: .9375rem; }
+.contact-hours { display: flex; align-items: baseline; flex-wrap: wrap; gap: .125rem 1.25rem; }
+.contact-hours bdi { font-weight: 600; color: var(--ink); }
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  gap: .375rem;
+  max-width: 100%;
+  font-weight: 500;
+  color: var(--accent);
+}
+.contact-email bdi { min-width: 0; }
+.contact-email:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+.contact-map {
+  --map-inset: clamp(.625rem, 1vw, .875rem);
+  --map-radius: clamp(1.5rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1rem;
+  padding: var(--map-inset);
+  border-radius: var(--map-radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, var(--surface) 35%, var(--mist));
+  box-shadow: 0 10px 32px color-mix(in srgb, var(--navy) 7%, transparent);
+}
+.contact-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: 1rem 1rem .375rem;
+}
+.contact-map-header h2 {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.contact-map-header h2 svg { color: var(--accent); }
+.contact-map-header p {
+  margin-block-start: .125rem;
+  padding-inline-start: calc(21px + .625rem);
+  color: var(--muted);
+  font-size: .875rem;
+}
+.contact-map-header .clinic-link {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  background: var(--hover);
+  border-radius: 999px;
+}
+.contact-map .clinic-body { padding-inline: 1rem; font-size: .9375rem; }
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  min-height: clamp(19rem, 52vw, 28rem);
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--map-radius) - var(--map-inset));
+  background: var(--mist);
+}
+
+@media (width >= 58rem) {
+  .contact-layout { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+  .contact-map iframe { min-height: 23rem; }
+}
+@media (width < 40rem), (58rem <= width < 64rem) {
+  .contact-actions { gap: .625rem; margin-block: 1.375rem 1.75rem; }
+  .contact-actions a { padding-inline: .875rem; font-size: .875rem; flex-grow: 1; }
+  .contact-details { --icon-size: 2.5rem; --icon-gap: .75rem; }
+  .contact-details dt svg { padding: .625rem; }
+  .contact-map-header { padding: .625rem .5rem 0; }
+  .contact-map-header .clinic-link { padding-inline: .75rem; font-size: .8125rem; }
+}
+@media (width < 24rem) {
+  .contact-email { font-size: .8125rem; }
+  .contact-email svg { display: none; }
+  .contact-map-header .clinic-link { justify-content: center; flex-grow: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-page .contact-actions a { transition: translate .22s, background-color .22s, border-color .22s, box-shadow .22s; }
+  .contact-actions a:hover { translate: 0 -2px; }
+  .contact-actions a:active { translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-visible { animation: contact-in .5s ease-out; }
+  @keyframes contact-in {
+    from { opacity: .6; translate: 0 .625rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}

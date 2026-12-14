@@ -26,6 +26,11 @@ class MediaImage extends Model
 
         $directory = str_starts_with($this->path, 'logo/') ? 'src/assets/' : 'src/assets/images/';
 
+        // The original bundled JPEG names are also referenced by old CMS snapshots.
+        if (str_ends_with($this->path, '.jpg')) {
+            return Vite::asset($directory.'optimized/'.pathinfo($this->path, PATHINFO_FILENAME).'.webp');
+        }
+
         return Vite::asset($directory.$this->path);
     }
 

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 488" preserveAspectRatio="none">
+  <!-- Surface paint only. The HTML link supplies the silhouette. -->
+  <defs>
+    <radialGradient id="enamel" cx=".493" cy=".447" r=".441" gradientTransform="translate(0 -.028) scale(1 1.12)">
+      <stop stop-color="#fff"/>
+      <stop offset=".51" stop-color="#fdfdff"/>
+      <stop offset=".72" stop-color="#f3f7fc"/>
+      <stop offset=".88" stop-color="#e2eef9"/>
+      <stop offset="1" stop-color="#bfdff4"/>
+    </radialGradient>
+    <linearGradient id="crown" x2=".15" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".56" stop-color="#fff" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="116" y1="8" x2="418" y2="58">
+      <stop stop-color="#fff"/>
+      <stop offset=".39" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset=".59" stop-color="#69caff"/>
+      <stop offset=".84" stop-color="#16b4ff"/>
+      <stop offset="1" stop-color="#009ce8"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gloss" x2=".9" y2=".4">
+      <stop stop-color="#fff" stop-opacity=".05"/>
+      <stop offset=".28" stop-color="#fff" stop-opacity=".88"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset=".8" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="left" x2="1" y2="-.15">
+      <stop stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".13" stop-color="#eaf7ff" stop-opacity=".65"/>
+      <stop offset=".33" stop-color="#94cced" stop-opacity=".4"/>
+      <stop offset=".54" stop-color="#a7dfff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="right" x1="1" x2=".22" y2=".1">
+      <stop stop-color="#e8f8ff"/>
+      <stop offset=".13" stop-color="#8fc2e5" stop-opacity=".57"/>
+      <stop offset=".37" stop-color="#d6ebfb" stop-opacity=".55"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ice" x1=".06" y1=".6" x2="1" y2=".5">
+      <stop stop-color="#f3fbff" stop-opacity=".22"/>
+      <stop offset=".4" stop-color="#a7deff" stop-opacity=".7"/>
+      <stop offset=".94" stop-color="#7ed4ff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="water" x1=".4" x2=".8" y2="1">
+      <stop stop-color="#019bf4"/>
+      <stop offset=".27" stop-color="#23b7ff"/>
+      <stop offset=".66" stop-color="#56caff"/>
+      <stop offset="1" stop-color="#c0eaff"/>
+    </linearGradient>
+    <radialGradient id="rootL" cx=".83" cy=".42" r=".76">
+      <stop stop-color="#e8f7ff"/>
+      <stop offset=".34" stop-color="#b8e5ff"/>
+      <stop offset=".72" stop-color="#37baff"/>
+      <stop offset=".92" stop-color="#008edb"/>
+      <stop offset="1" stop-color="#025894"/>
+    </radialGradient>
+    <radialGradient id="rootR" cx=".16" cy=".69" r=".86">
+      <stop stop-color="#e4f6ff"/>
+      <stop offset=".35" stop-color="#a0ddff"/>
+      <stop offset=".7" stop-color="#0baffc" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#0068bd" stop-opacity=".62"/>
+    </radialGradient>
+    <linearGradient id="depth" x2="0" y2="1">
+      <stop stop-color="#1271ae" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#286695" stop-opacity=".04"/>
+      <stop offset=".59" stop-color="#15548d" stop-opacity=".18"/>
+      <stop offset=".82" stop-color="#094579" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#094070" stop-opacity=".66"/>
+    </linearGradient>
+    <radialGradient id="neck">
+      <stop stop-color="#5fa0c3" stop-opacity=".85"/>
+      <stop offset=".52" stop-color="#8bb5d6" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#d6eeff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <path fill="url(#enamel)" d="M0 0h488v488H0z"/>
+  <path fill="url(#left)" d="M37 83Q40 39 114 36C0 136 154 280 142 428L32 403Z"/>
+  <path fill="url(#right)" d="M368 41C470 69 478 143 421 281L385 409L291 421C321 270 453 138 368 41Z"/>
+  <ellipse cx="246" cy="420" rx="116" ry="83" fill="url(#neck)"/>
+
+  <!-- Translucent overlapping layers follow the two roots. -->
+  <path fill="url(#ice)" d="M228 401C320 405 342 310 415 293L378 470H236Z"/>
+  <path fill="#fff" opacity=".38" d="M273 393C331 372 356 300 411 295L408 305C360 307 319 379 273 393Z"/>
+  <path fill="url(#water)" d="M251 410C317 402 357 351 403 342L368 472H268Z"/>
+  <path fill="url(#rootR)" d="M251 410C317 402 357 351 403 342L368 472H268Z"/>
+  <path fill="url(#rootL)" d="M86 348C111 392 144 407 207 431L164 478H97Z"/>
+  <path fill="url(#depth)" d="M70 368H420V475H70Z"/>
+  <path fill="#fff" opacity=".11" d="M68 200C102 258 125 348 138 397C127 392 94 367 86 348Z"/>
+  <path fill="none" stroke="#e5fbff" opacity=".82" stroke-width="3" d="M39 144C39 211 68 247 79 300C87 338 87 363 98 397C110 436 135 463 158 463"/>
+  <path fill="none" stroke="#d2f5ff" opacity=".57" stroke-width="3" d="M324 463C354 463 378 421 389 380C399 344 396 310 416 263C433 223 448 190 448 145C448 115 439 86 422 65"/>
+  <path fill="none" stroke="#edfaff" opacity=".55" stroke-width="2.5" d="M158 462C197 462 196 382 243 382C285 382 285 463 324 463"/>
+
+  <!-- Polished crown with a fine white lip and a blue reflection. -->
+  <path fill="url(#crown)" d="M35 153Q24 3 144 18Q193 22 227 54C132 11 63 56 54 173Z"/>
+  <path fill="url(#rim)" d="M53 79Q90 -6 196 28L236 45L349 0H460V126L439 91C416 49 382 32 330 48C256 75 224 60 172 45Q89 23 53 79Z"/>
+  <path fill="url(#gloss)" d="M44 108C78 9 157 36 203 51C299 84 327 10 399 56Q427 74 438 112Q417 67 382 54C337 36 315 68 250 64C179 60 90 0 44 108Z"/>
+  <path fill="url(#crown)" opacity=".75" d="M70 167C49 87 91 34 137 63Q108 89 102 136Q91 158 70 167Z"/>
+  <path fill="url(#crown)" opacity=".52" d="M385 65C416 67 439 123 424 163L393 180Q413 113 385 65Z"/>
+  <path fill="none" stroke="url(#edge)" stroke-width="3.5" d="M39 153C37 73 88 28 144 28C186 28 210 56 243 56C274 56 300 28 345 28C386 28 418 49 439 95"/>
+</svg>

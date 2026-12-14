@@ -16,7 +16,7 @@ class HomepageContactController
         $contact = HomepageContact::findOrFail(1);
 
         return Inertia::render('Staff/Contact', [
-            'draft' => $contact->draft,
+            'draft' => $contact->draft + ['hours' => HomepageContact::DEFAULT_HOURS],
             'revision' => $contact->revision,
             'publishedRevision' => $contact->published_revision,
         ]);
@@ -42,6 +42,10 @@ class HomepageContactController
             'whatsapp' => $phoneRules,
             'phone' => $phoneRules,
             'email' => ['required', 'email', 'max:254'],
+            'hours' => ['required', 'array:opens,closes,closedDay'],
+            'hours.opens' => ['required', 'date_format:H:i'],
+            'hours.closes' => ['required', 'date_format:H:i', 'after:hours.opens'],
+            'hours.closedDay' => ['required', 'integer', 'between:0,6'],
             'map' => ['required', 'array:latitude,longitude'],
             'map.latitude' => ['required', 'numeric', 'between:-90,90'],
             'map.longitude' => ['required', 'numeric', 'between:-180,180'],
@@ -67,7 +71,9 @@ class HomepageContactController
             'phone.regex' => 'Enter the phone number with a plus sign and country code.',
         ]);
 
+        $hours = $data['hours'];
         HomepageContact::saveDraft((int) $data['revision'], [
+            'hours' => [...$hours, 'closedDay' => (int) $hours['closedDay']],
             'whatsapp' => $data['whatsapp'],
             'phone' => $data['phone'],
             'email' => $data['email'],

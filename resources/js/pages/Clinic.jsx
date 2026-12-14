@@ -1,14 +1,14 @@
 import { useCallback, useEffect } from "react";
 import App from "../../../src/App.jsx";
 
-const previewTitles = { hero: "Hero", about: "About", services: "Services", contact: "Contact & Map", branding: "Branding & Footer" };
+const previewTitles = { gallery: "Gallery", hero: "Hero", about: "About", services: "Services", contact: "Contact & Map", branding: "Branding & Footer" };
 
 export default function Clinic({
-  hero, about, serviceCatalog, contact, branding, seo,
+  page, slug, galleryContent, galleryPreview, hero, about, serviceCatalog, googleReviews, contact, branding, seo,
   heroPreview, aboutPreview, servicesPreview, contactPreview, brandingPreview,
 }) {
   const previewSection = [
-    [heroPreview, "hero"], [aboutPreview, "about"], [servicesPreview, "services"], [contactPreview, "contact"],
+    [galleryPreview, "gallery"], [heroPreview, "hero"], [aboutPreview, "about"], [servicesPreview, "services"], [contactPreview, "contact"],
     [brandingPreview, "branding"],
   ].find(([active]) => active)?.[1];
 
@@ -51,8 +51,8 @@ export default function Clinic({
       {previewSection && (
         <aside
           dir="ltr"
-          className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-[#262259] px-4 py-3 text-sm font-semibold text-white ${
-            previewSection !== "hero" ? "fixed inset-x-0 bottom-0 z-[70]" : ""
+          className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-[var(--navy)] px-4 py-3 text-sm font-semibold text-white ${
+            previewSection !== "hero" ? "fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-[70] sm:bottom-0" : ""
           }`}
         >
           <span>{previewTitles[previewSection]} draft preview</span>
@@ -67,9 +67,14 @@ export default function Clinic({
         </aside>
       )}
       <App
+        page={page}
+        slug={slug}
+        galleryContent={galleryContent}
+        servicesPreview={servicesPreview}
         hero={hero}
         about={about}
         serviceCatalog={serviceCatalog}
+        googleReviews={googleReviews}
         contact={contact}
         branding={branding}
         initialLanguage={seo?.language}

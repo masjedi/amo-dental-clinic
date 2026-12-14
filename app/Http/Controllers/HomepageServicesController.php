@@ -18,7 +18,7 @@ class HomepageServicesController
         $catalog = HomepageServices::findOrFail(1);
 
         return Inertia::render('Staff/Services', [
-            'draft' => $catalog->draft,
+            'draft' => HomepageServices::withPageFields($catalog->draft),
             'revision' => $catalog->revision,
             'publishedRevision' => $catalog->published_revision,
             'media' => fn () => MediaImage::library(),
@@ -36,8 +36,10 @@ class HomepageServicesController
             'revision' => ['required', 'integer', 'min:1'],
             'copy' => ['required', 'array:en,fa,ps'],
             'services' => ['present', 'array', 'list'],
-            'services.*' => ['required', 'array:id,image_id,icon,fit,visible,copy'],
+            'services.*' => ['required', 'array:id,image_id,icon,fit,visible,copy,slug,category'],
             'services.*.id' => ['required', 'uuid', 'distinct:ignore_case'],
+            'services.*.slug' => ['required', 'string', 'max:100', 'regex:/^[a-z0-9]+(-[a-z0-9]+)*$/D', 'distinct:strict'],
+            'services.*.category' => ['required', 'in:general,cosmetic,specialized'],
             'services.*.image_id' => ['required', 'uuid', 'exists:media_images,id'],
             'services.*.icon' => ['required', Rule::in(HomepageServices::ICONS)],
             'services.*.fit' => ['required', 'in:cover,contain'],
@@ -54,14 +56,19 @@ class HomepageServicesController
                 "$heading.title" => ['required', 'string', 'max:160'],
                 "$heading.description" => ['required', 'string', 'max:1000'],
                 "$heading.featuredText" => ['required', 'string', 'max:600'],
-                $service => ['required', 'array:title,eyebrow,summary,highlights,alt'],
+                $service => ['required', 'array:title,eyebrow,summary,highlights,alt,benefits,suitability,expectations,aftercare,question,answer'],
                 "$service.title" => ['required', 'string', 'max:160'],
                 "$service.eyebrow" => ['required', 'string', 'max:100'],
                 "$service.summary" => ['required', 'string', 'max:1000'],
                 "$service.highlights" => ['required', 'array', 'list', 'size:3'],
                 "$service.highlights.*" => ['required', 'string', 'max:160'],
                 "$service.alt" => ['present', 'nullable', 'string', 'max:200'],
+                "$service.question" => ["required_with:$service.answer", 'nullable', 'string', 'max:200'],
+                "$service.answer" => ["required_with:$service.question", 'nullable', 'string', 'max:1200'],
             ];
+            foreach (['benefits', 'suitability', 'expectations', 'aftercare'] as $field) {
+                $rules["$service.$field"] = ['nullable', 'string', 'max:1600'];
+            }
         }
 
         $data = $request->validate($rules);

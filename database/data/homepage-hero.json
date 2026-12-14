@@ -1,68 +1,68 @@
 {
   "copy": {
     "en": {
-      "badge": "Professional Dental Care in Kunduz",
-      "primaryAction": "Book a Consultation",
+      "badge": "Kunduz, Afghanistan",
+      "primaryAction": "Request a visit",
       "secondaryAction": "Explore Services",
-      "featuredLabel": "Featured Care",
-      "featuredTitle": "Sharifi Dental Experience",
-      "featuredText": "Elegant care, modern methods, and patient-centered treatment designed for healthy and confident smiles.",
+      "featuredLabel": "Our approach",
+      "featuredTitle": "Care for the whole family",
+      "featuredText": "From a child’s first visit to restoring a smile, our team helps you understand your options before treatment.",
       "stats": [
         {
-          "value": "13+",
-          "label": "Specialized services"
+          "value": "{count}",
+          "label": "Treatments"
         },
         {
-          "value": "2",
-          "label": "Clinic phone numbers"
+          "value": "Kunduz",
+          "label": "Sherkat Street"
         },
         {
-          "value": "Family",
-          "label": "Friendly care"
+          "value": "All ages",
+          "label": "Family dentistry"
         }
       ]
     },
     "fa": {
-      "badge": "مراقبت حرفه‌ای دندان در کندز",
-      "primaryAction": "وقت مشاوره",
+      "badge": "کندز، افغانستان",
+      "primaryAction": "درخواست نوبت",
       "secondaryAction": "مشاهده خدمات",
-      "featuredLabel": "خدمات ویژه",
-      "featuredTitle": "تجربه کلینیک دندان شریفي",
-      "featuredText": "مراقبت حرفه‌ای، روش‌های مدرن و تداوي مریض محور برای لبخند سالم و با اعتمادبه‌نفس.",
+      "featuredLabel": "شیوهٔ کار ما",
+      "featuredTitle": "مراقبت از دندان‌های تمام اعضای خانواده",
+      "featuredText": "از نخستین معاینهٔ کودک تا ترمیم دندان، پیش از تداوی گزینه‌های موجود را با شما در میان می‌گذاریم.",
       "stats": [
         {
-          "value": "13+",
-          "label": "خدمات تخصصی"
+          "value": "{count}",
+          "label": "خدمت"
         },
         {
-          "value": "2",
-          "label": "شماره تماس کلینیک"
+          "value": "کندز",
+          "label": "سرک شرکت"
         },
         {
-          "value": "خانوادگی",
-          "label": "مراقبت دوستانه"
+          "value": "تمام سنین",
+          "label": "دندان‌پزشکی خانواده"
         }
       ]
     },
     "ps": {
-      "badge": "په کندز کې مسلکي د غاښونو پاملرنه",
-      "primaryAction": "د مشوري وخت وټاکي",
-      "secondaryAction": "خد متو نه وګورئ",
-      "featuredLabel": "ځانګړې پاملرنه",
-      "featuredTitle": "د شريفي د غاښونو کلینیک تجربه",
-      "featuredText": "مسلکي پاملرنه، عصري لارې او د ناروغ پر بنسټ درملنه. د سالم او ډاډمني موسکا لپاره.",
+      "badge": "کندز، افغانستان",
+      "primaryAction": "وخت وغواړئ",
+      "secondaryAction": "خدمتونه وګورئ",
+      "featuredLabel": "زموږ تګلاره",
+      "featuredTitle": "د ټولې کورنۍ د غاښونو پاملرنه",
+      "featuredText": "د ماشوم له لومړۍ معاینې تر د غاښونو ترمیم پورې، له درملنې مخکې د شته لارو په اړه درسره خبرې کوو.",
       "stats": [
         {
-          "value": "13+",
-          "label": "تخصصي خدمتونه"
+          "value": "{count}",
+          "label": "خدمتونه"
         },
         {
-          "value": "2",
-          "label": "د کلینیک د اړیکې شمېرې"
+          "value": "کندز",
+          "label": "د شرکت سړک"
         },
         {
-          "value": "کورنۍ",
-          "label": "دوستانه پاملرنه"
+          "value": "ټول عمرونه",
+          "label": "د کورنۍ د غاښونو ساتنه"
         }
       ]
     }

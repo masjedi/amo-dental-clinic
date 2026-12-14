@@ -24,6 +24,13 @@ const treatmentFields = [
   { name: "summary", label: "Description", type: "textarea", maxLength: 1000, fullWidth: true },
   ...[0, 1, 2].map((index) => ({ name: `highlights.${index}`, label: `Highlight ${index + 1}`, maxLength: 160 })),
   { name: "alt", label: "Image alt text", maxLength: 200 },
+  ...Object.entries({
+    benefits: "Benefits", suitability: "Who it’s for", expectations: "What to expect",
+    aftercare: "Aftercare", question: "Common question", answer: "Answer",
+  }).map(([name, label]) => ({
+    name, label: label + " (optional)", type: "textarea", fullWidth: true,
+    maxLength: name === "question" ? 200 : name === "answer" ? 1200 : 1600,
+  })),
 ];
 
 const iconOptions = Object.entries({
@@ -74,6 +81,11 @@ function ServicesEditor({ editor, media, saving, errors, onSave, onClose }) {
 
   if (editTreatment) {
     fields.unshift(
+      { name: "slug", label: "Page URL after /services/", placeholder: "teeth-whitening", required: true, maxLength: 100 },
+      { name: "category", label: "Category", type: "select", options: [
+        { value: "general", label: "General" }, { value: "cosmetic", label: "Cosmetic" },
+        { value: "specialized", label: "Specialized" },
+      ] },
       {
         name: "image_id",
         label: "Service image",
@@ -123,6 +135,7 @@ function ServicesEditor({ editor, media, saving, errors, onSave, onClose }) {
           <ContentLanguageTabs language={language} onChange={setLanguage} disabled={busy} />
           {image && <img src={image.url} alt={form.data.copy[language].alt ?? ""} className="h-14 w-20 rounded object-cover" />}
         </div>
+        {editTreatment && <p className="text-sm">Use lowercase letters, numbers and hyphens. Changing a published URL breaks existing links. Only publish clinical information reviewed by the dentist.</p>}
         <FormErrorList errors={errors} />
       </FormBuilder>
     </Dialog>
@@ -133,6 +146,8 @@ function emptyTreatment() {
   return {
     id: crypto.randomUUID(),
     image_id: null,
+    slug: "",
+    category: "general",
     icon: "HeartPulse",
     fit: "cover",
     visible: true,

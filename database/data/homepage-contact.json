@@ -2,6 +2,11 @@
   "whatsapp": "+93744547411",
   "phone": "+93730627740",
   "email": "mohammadullahsharifi68@gmail.com",
+  "hours": {
+    "opens": "08:00",
+    "closes": "18:00",
+    "closedDay": 5
+  },
   "map": {
     "latitude": 36.7283832,
     "longitude": 68.867589
@@ -9,30 +14,30 @@
   "copy": {
     "en": {
       "badge": "Contact",
-      "title": "Visit or contact Sharifi Dental Clinic",
-      "description": "The clinic card details have been used here so you can later fine-tune the exact map pin or update the email address if needed.",
-      "address": "Sherkat Street, opposite to 5 Start-Hotel, Above Eadi Zada Pharmacy",
+      "title": "Visit the clinic",
+      "description": "Call or message us on WhatsApp to arrange a visit or ask about a treatment.",
+      "address": "Sherkat Street, above Eadi Zada Pharmacy, opposite the Five Star Hotel",
       "mapLabel": "Kunduz, Afghanistan",
       "mapTitle": "Location Map",
-      "mapNote": "This map can be updated with the clinic’s exact coordinates once you share the final pin."
+      "mapNote": ""
     },
     "fa": {
       "badge": "تماس",
-      "title": "به کلینیک دندان شریفي مراجعه کنید یا تماس بگیرید",
-      "description": "جزئیات کارت کلینیک در این بخش استفاده شده تا بعداً بتوانید موقعیت دقیق نقشه یا آدرس ایمیل را در صورت نیاز به‌روزرسانی کنید.",
-      "address": "سرک شرکت، مقابل هوتل ۵ ستاره، بالای دواخانه عیدی‌ زاده",
-      "mapLabel": "بندر کابل کوچه غرض بیگي شهر کندز، افغانستان",
+      "title": "مراجعه به کلینیک",
+      "description": "برای گرفتن نوبت یا پرسش دربارهٔ تداوی، تماس بگیرید یا در واتساپ پیام بفرستید.",
+      "address": "سرک شرکت، مقابل هوتل پنج ستاره، بالای دواخانهٔ عیدی‌زاده",
+      "mapLabel": "کندز، افغانستان",
       "mapTitle": "نقشه موقعیت",
-      "mapNote": "ادرس دقیق کلینیک دندان آمو را درین نقشه دنبال کنید"
+      "mapNote": ""
     },
     "ps": {
       "badge": "اړیکه",
-      "title": "د شريفي د غاښونو کلینیک ته مراجعه وکړئ یا اړیکه ونیسئ",
-      "description": "د کلینیک معلومات دلته کارول شوي، څو وروسته وکولای شئ دقیق نقشه یا برېښنالیک نوي کړئ.",
+      "title": "کلینیک ته راشئ",
+      "description": "د وخت اخیستلو یا د درملنې په اړه د پوښتنو لپاره زنګ ووهئ یا په واټساپ کې پیغام راولېږئ.",
       "address": "د شرکت سړک، د ۵ ستوري هوټل مقابل، د عیدي زاده درملتون پورته",
       "mapLabel": "کندز، افغانستان",
-      "mapTitle": "د پتي څکښت یا نقشه",
-      "mapNote": "د دي نقشي له لاري د آمو کلینیک دقیقه پته تر لاسه کړي."
+      "mapTitle": "د کلینیک نقشه",
+      "mapNote": ""
     }
   }
 }

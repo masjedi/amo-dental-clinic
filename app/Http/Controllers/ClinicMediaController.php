@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\HomepageAbout;
 use App\Models\HomepageBranding;
+use App\Models\HomepageGallery;
 use App\Models\HomepageHero;
 use App\Models\HomepageSeo;
 use App\Models\HomepageServices;
@@ -101,6 +102,14 @@ class ClinicMediaController
             $hero = HomepageHero::query()->lockForUpdate()->findOrFail(1);
             $about = HomepageAbout::query()->lockForUpdate()->findOrFail(1);
             $services = HomepageServices::query()->lockForUpdate()->findOrFail(1);
+            $gallery = HomepageGallery::query()->lockForUpdate()->findOrFail(1);
+            if (in_array($mediaImage->id, HomepageGallery::imageIds($gallery->draft), true)
+                || in_array($mediaImage->id, HomepageGallery::imageIds($gallery->published), true)) {
+                throw ValidationException::withMessages([
+                    'image' => 'Remove this image from the gallery and publish the change before deleting it.',
+                ]);
+            }
+
             $branding = HomepageBranding::query()->lockForUpdate()->findOrFail(1);
             $seo = HomepageSeo::query()->lockForUpdate()->findOrFail(1);
 

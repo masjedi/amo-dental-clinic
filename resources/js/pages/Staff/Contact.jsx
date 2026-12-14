@@ -10,6 +10,18 @@ import FormErrorList from "../../components/admin/FormErrorList";
 import { button, iconButton, primaryButton } from "../../components/admin/styles";
 
 const contactSettings = {
+  hours: {
+    title: "Opening Hours (Kabul time)",
+    sharedFields: [
+      { name: "hours.opens", label: "Opens", type: "time", required: true },
+      { name: "hours.closes", label: "Closes", type: "time", required: true },
+      {
+        name: "hours.closedDay", label: "Closed on", type: "select", fullWidth: true, required: true,
+        options: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+          .map((label, value) => ({ label, value })),
+      },
+    ],
+  },
   details: {
     title: "Phone, WhatsApp & Email",
     sharedFields: [
@@ -84,6 +96,7 @@ export default function Contact({ draft, revision, publishedRevision }) {
   const [section, setSection] = useState(null);
   const publish = useForm({});
   const values = {
+    hours: draft.hours.opens + " – " + draft.hours.closes,
     details: draft.email,
     map: draft.copy.en.mapLabel,
     copy: draft.copy.en.title,

@@ -29,6 +29,7 @@ const settings = {
       { name: "nav.home", label: "Home label" },
       { name: "nav.about", label: "About label" },
       { name: "nav.services", label: "Services label" },
+      { name: "nav.gallery", label: "Gallery label" },
       { name: "nav.contact", label: "Contact label" },
     ].map((field) => ({ ...field, maxLength: 60, required: true })),
   },

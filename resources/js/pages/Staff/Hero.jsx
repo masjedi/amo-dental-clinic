@@ -14,11 +14,12 @@ const headingFields = [
   { name: "badge", label: "Badge", maxLength: 100 },
   { name: "primaryAction", label: "Consultation button", maxLength: 60 },
   { name: "secondaryAction", label: "Services button", maxLength: 60 },
-  { name: "featuredLabel", label: "Featured card label", maxLength: 60 },
-  { name: "featuredTitle", label: "Featured card title", maxLength: 120 },
-  { name: "featuredText", label: "Featured card description", type: "textarea", maxLength: 500, fullWidth: true },
+  { name: "featuredLabel", label: "Our Approach label", maxLength: 60 },
+  { name: "featuredTitle", label: "Our Approach heading", maxLength: 120 },
+  { name: "homeSummary", label: "Homepage summary (optional, 90 characters)", type: "textarea", maxLength: 90, fullWidth: true },
+  { name: "featuredText", label: "About page description", type: "textarea", maxLength: 500, fullWidth: true },
   ...[1, 2, 3].flatMap((number) => [
-    { name: `stats.${number - 1}.value`, label: `Highlight ${number} value`, maxLength: 30 },
+    { name: `stats.${number - 1}.value`, label: `Highlight ${number} value (use {count} for visible treatments)`, maxLength: 30 },
     { name: `stats.${number - 1}.label`, label: `Highlight ${number} label`, maxLength: 100 },
   ]),
 ];

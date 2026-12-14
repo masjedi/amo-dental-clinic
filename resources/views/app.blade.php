@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 @php
-    $isHome = request()->routeIs('home');
+    $isPublic = request()->routeIs('home', 'clinic.about', 'clinic.contact', 'clinic.services', 'clinic.gallery');
     $seo = $page['props']['seo'] ?? null;
     $language = $seo['language'] ?? 'en';
     $seoCopy = $seo['copy'][$language] ?? null;
 @endphp
-<html lang="{{ $isHome ? $language : 'en' }}" dir="{{ $isHome && $language !== 'en' ? 'rtl' : 'ltr' }}">
+<html lang="{{ $isPublic ? $language : 'en' }}" dir="{{ $isPublic && $language !== 'en' ? 'rtl' : 'ltr' }}">
   <head>
     @unless (Vite::isRunningHot())
     <meta
@@ -26,7 +26,9 @@
     @endunless
     <meta charset="UTF-8" />
 
-    @php($favicon = $page['props']['branding']['favicon'] ?? Vite::asset('src/assets/logo/sharifi_symbol_1024.png'))
+    @php
+        $favicon = $page['props']['branding']['favicon'] ?? Vite::asset('src/assets/logo/sharifi_symbol_1024.png');
+    @endphp
     <link rel="icon" href="{{ $favicon }}" />
     <link rel="apple-touch-icon" href="{{ $favicon }}" />
 
@@ -40,7 +42,7 @@
     <title>Clinic Staff | Sharifi Dental Clinic</title>
     @endif
 
-    @if ($isHome)
+    @if ($isPublic)
     <meta
       name="keywords"
       content="dental clinic, dentist Kunduz, Sharifi clinic, کلینیک دندان کندز, د غاښونو کلینیک کندز, dentist Afghanistan"
@@ -51,7 +53,9 @@
     <!-- Robots -->
     <meta name="robots" content="index, follow" />
 
-    @php($sharingImage = url($seo['image']))
+    @php
+        $sharingImage = url($seo['image']);
+    @endphp
     <meta property="og:title" content="{{ $seoCopy['title'] }}" />
     <meta property="og:description" content="{{ $seoCopy['description'] }}" />
     <meta property="og:type" content="website" />
@@ -70,25 +74,20 @@
     @endforeach
     <link rel="alternate" hreflang="x-default" href="{{ $seo['urls']['en'] }}" />
 
-    <!-- Structured Data (Multilingual) -->
-    <script type="application/ld+json">
-      {
-        "@@context": "https://schema.org",
-        "@@type": "Dentist",
-        "name": "Sharifi Dental Clinic",
-        "alternateName": "کلینیک دندان شریفی |  شریفي د غاښونو کلینیک",
-        "url": "https://sharifidental.com",
-        "logo": @json(Vite::asset('src/assets/logo/clinic_logo.png')),
-        "image": @json(Vite::asset('src/assets/logo/logo.png')),
-        "description": "Professional dental clinic providing high-quality oral care services. کلینیک دندان حرفه‌ای در کندز. د غاښونو مسلکي کلینیک په کندز کې.",
-        "address": {
-          "@@type": "PostalAddress",
-          "addressLocality": "Kunduz",
-          "addressCountry": "AF"
-        },
-        "telephone": "+93-XXX-XXX-XXX"
-      }
-    </script>
+    @php
+        $props = $page['props'];
+        $clinic = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Dentist',
+            'name' => $props['branding']['copy'][$language]['clinicName'],
+            'url' => route('home'),
+            'logo' => url($props['branding']['logo']),
+            'image' => $sharingImage,
+            'address' => $props['contact']['copy'][$language]['address'],
+            'telephone' => $props['contact']['phone'],
+        ];
+    @endphp
+    <script type="application/ld+json">@json($clinic)</script>
     @else
     <meta name="robots" content="noindex, nofollow" />
     @endif

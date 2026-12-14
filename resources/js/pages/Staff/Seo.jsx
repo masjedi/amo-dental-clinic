@@ -11,7 +11,7 @@ import FormErrorList from "../../components/admin/FormErrorList";
 import { button, iconButton, primaryButton } from "../../components/admin/styles";
 
 const editorPath = "/admin/seo";
-const contentTitle = "Page Title & Description";
+const contentTitle = "Homepage Title & Description";
 const imageTitle = "Sharing Image";
 
 function SeoEditor({ section, draft, revision, media, onClose }) {
@@ -111,6 +111,7 @@ export default function Seo({ draft, revision, publishedRevision, media }) {
   return (
     <AdminLayout>
       <FormErrorList errors={publish.errors} />
+      <p className="mb-4 text-sm">Other pages use their published titles and introductions. Treatment pages use the treatment name, summary and photo.</p>
       <DataTable
         title="SEO & Social Sharing"
         columns={columns}
