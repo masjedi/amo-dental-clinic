@@ -40,18 +40,18 @@ function TreatmentPage({ services, selected, copy, ui, onRequest, href }) {
           alt={selected.alt === selected.title ? "" : selected.alt ?? ""} />
       </div>
       {fields.map((key) => (
-        <section className="grid gap-4 border-t border-[var(--line)] py-7 md:grid-cols-[1fr_2fr]" key={key}>
+        <section className="grid gap-4 py-7 md:grid-cols-[1fr_2fr]" key={key}>
           <h2 className="text-xl font-semibold">{copy[key]}</h2>
           <p className="clinic-body whitespace-pre-line">{selected[key]}</p>
         </section>
       ))}
-      {selected.answer && selected.question && <details className="group border-t border-[var(--line)] py-6">
+      {selected.answer && selected.question && <details className="group py-6">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-lg font-semibold">
           {selected.question}<ChevronDown className="shrink-0 group-open:rotate-180" size={20} />
         </summary>
         <p className="clinic-body mt-4 whitespace-pre-line">{selected.answer}</p>
       </details>}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-9 pb-7">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-9 pb-7">
         {related.length > 0 && <Heading title={copy.related} />}
         <a href={href} className="clinic-link">{ui.showAll} <ArrowRight size={17} className="rtl:rotate-180" /></a>
       </div>

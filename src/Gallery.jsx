@@ -62,25 +62,28 @@ function Viewer({ items, index, setIndex, language, ui }) {
   );
 }
 
-export default function Gallery({ content, language, copy, ui, href, page }) {
+export default function Gallery({ content, language, copy, ui, href, page, portrait }) {
   const [category, setCategory] = useState("all");
   const [index, setIndex] = useState(null);
   const preview = page !== "gallery";
-  const toothCards = page === "home";
   const photos = content.photos;
   if (!photos.length && preview) return null;
   const items = photos.filter((photo) => category === "all" || category === photo.category);
+  // Avoid repeating the profile portrait in the preview. Keep the full viewer in gallery order.
+  const thumbnails = items.map((photo, position) => ({ photo, position }));
+  const alternatives = portrait ? thumbnails.filter(({ photo }) => photo.image !== portrait) : thumbnails;
+  const visible = preview ? (alternatives.length >= 3 ? alternatives : thumbnails).slice(0, 3) : thumbnails;
   const heading = content.copy[language];
   return (
     <section id="gallery" className={"clinic-wrap " + (preview ? "pt-14 sm:pt-20" : "pt-9 pb-16")}>
       <div className="flex flex-wrap items-end justify-between gap-4 pb-7">
-        <Heading main={!preview} title={heading.title} description={preview ? null : heading.description} />
+        <Heading main={!preview} title={heading.title} description={page === "home" ? null : heading.description} />
         {preview && <a className="clinic-link min-h-11" href={href}>{copy.browse}<ArrowRight size={17} className="rtl:rotate-180" /></a>}
       </div>
       {!preview && <Categories items={photos} current={category} onChange={setCategory} copy={copy} />}
       {!items.length && <p className="clinic-body">{copy.noPhotos}</p>}
-      <div className={toothCards ? "gallery-teeth" : preview ? "photo-grid photo-preview" : "photo-grid mt-8"}>
-        {items.slice(0, preview ? 3 : items.length).map((photo, position) => toothCards ? (
+      <div className={preview ? "gallery-teeth" : "photo-grid mt-8"}>
+        {visible.map(({ photo, position }) => preview ? (
           <GalleryTooth key={photo.id} photo={photo} caption={photo.captions[language]} onOpen={() => setIndex(position)} />
         ) : (
           <button className="group relative overflow-hidden rounded-2xl text-start" key={photo.id}

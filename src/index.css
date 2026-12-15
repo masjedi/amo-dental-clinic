@@ -30,13 +30,15 @@ html[dir="rtl"] body {
 }
 
 .clinic {
+  isolation: isolate;
+  background: var(--page);
   overflow-wrap: anywhere;
   --ink: var(--navy);
-  --accent: var(--teal);
+  --accent: color-mix(in srgb, var(--teal) 68%, var(--navy));
   --surface: var(--page);
   --mist: color-mix(in srgb, var(--mint) 10%, var(--page));
   --line: color-mix(in srgb, var(--ink) 18%, var(--page));
-  --muted: color-mix(in srgb, var(--ink) 74%, var(--page));
+  --muted: color-mix(in srgb, var(--ink) 86%, var(--page));
   --shadow: color-mix(in srgb, var(--navy) 13%, transparent);
   --hover: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--ink);
@@ -45,11 +47,76 @@ html[dir="rtl"] body {
 
 .dark .clinic {
   --ink: white;
-  --accent: var(--mint);
+  --accent: color-mix(in srgb, var(--mint) 46%, white);
+  --muted: color-mix(in srgb, var(--ink) 90%, var(--page));
   --surface: color-mix(in srgb, var(--page) 96%, white);
   --mist: color-mix(in srgb, var(--mint) 7%, var(--page));
 }
-.clinic, .clinic main { background: var(--page); }
+
+/* Mix each stop with the theme first so overlapping fields never compound the tint. */
+.clinic-mesh {
+  --pool: color-mix(in srgb, var(--teal) 36%, var(--page));
+  --bloom: var(--mint);
+  --depth: color-mix(in srgb, var(--navy) 19%, var(--page));
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 71% at 95% 36%, var(--pool) 10%, transparent),
+    radial-gradient(ellipse 63% 65% at 9% 94%, var(--bloom) 12%, transparent),
+    var(--page);
+}
+.dark .clinic-mesh {
+  --pool: var(--teal);
+  --bloom: color-mix(in srgb, var(--mint) 6%, var(--teal));
+  --depth: color-mix(in srgb, var(--mint) 30%, var(--navy));
+}
+.clinic-mesh:dir(rtl) { scale: -1 1; }
+.clinic-mesh::before, .clinic-mesh::after {
+  content: "";
+  position: absolute;
+  inset: calc(-10% - 7vw) -14%;
+}
+.clinic-mesh::before {
+  background:
+    radial-gradient(ellipse 36% 31% at 24% 25%, var(--bloom) 16%, transparent),
+    radial-gradient(ellipse 34% 45% at 74% 76%, var(--page) 12%, transparent),
+    radial-gradient(ellipse 28% 26% at 12% 60%, var(--depth) 9%, transparent);
+  transform: skewY(-5deg);
+}
+.clinic-mesh::after {
+  background:
+    radial-gradient(ellipse 34% 22% at 41% 48%, var(--page) 6%, transparent),
+    radial-gradient(ellipse 26% 42% at 78% 46%, var(--bloom) 18%, transparent),
+    radial-gradient(ellipse 29% 33% at 45% 82%, var(--pool) 10%, transparent);
+  transform: skewY(5deg);
+}
+
+/* Offset the two axes so the fields turn gradually instead of retracing a line. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .clinic-mesh::before {
+    animation: mesh-drift 8s ease-in-out -3s infinite alternate,
+               mesh-flow 6s ease-in-out -4s infinite alternate;
+  }
+  .clinic-mesh::after {
+    animation: mesh-drift 11s ease-in-out -6s infinite alternate-reverse,
+               mesh-flow 9s ease-in-out -2s infinite alternate;
+  }
+}
+@keyframes mesh-drift {
+  from { translate: -10% 0; }
+  to { translate: 10% 0; }
+}
+@keyframes mesh-flow {
+  from { transform: translateY(-6%) skewY(-5deg); }
+  to { transform: translateY(7%) skewY(5deg); }
+}
+@media print, (forced-colors: active) {
+  .clinic-mesh { display: none; }
+}
+
 .clinic ::selection { color: var(--navy); background: var(--mint); }
 .clinic input::placeholder { color: var(--muted); }
 .clinic option { background: var(--surface); color: var(--ink); }
@@ -73,9 +140,7 @@ html[dir="rtl"] body {
 }
 
 .clinic-hero {
-  background: var(--page);
   overflow: clip;
-  border-bottom: 1px solid var(--line);
 }
 
 .clinic-heading, .page-title {
@@ -191,12 +256,37 @@ input.visit-input {
 
 
 .clinic :where(button, summary):not(:disabled) { cursor: pointer; }
-.clinic > header { box-shadow: 0 3px 22px color-mix(in srgb, var(--navy) 3%, transparent); }
+.clinic > header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  pointer-events: none;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .clinic > header::before {
+    background: color-mix(in srgb, var(--page) 60%, transparent);
+    backdrop-filter: blur(22px);
+  }
+}
+/* Keep the mesh continuous at the top, but shield navigation from scrolling content. */
+@supports (animation-timeline: scroll(root)) {
+  .clinic > header:has(#mobile-navigation[hidden])::before {
+    animation: header-tint linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 24px;
+  }
+}
+@keyframes header-tint {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .clinic > header .clinic-primary { padding-inline: 1.1rem; }
 .clinic > header .clinic-wrap { position: relative; }
 .clinic .clinic-primary:hover { box-shadow: 0 6px 16px var(--shadow); }
 .clinic .clinic-primary, .clinic .clinic-secondary { transition: background-color .22s, box-shadow .22s, border-color .22s; }
-.soft-panel, .care-banner { background: var(--mist); }
+.care-banner { background: var(--mist); }
 .service-menu {
   @apply px-3 py-4 lg:absolute lg:inset-x-8 lg:top-full lg:max-h-[75dvh] lg:overflow-y-auto lg:rounded-b-3xl lg:border lg:px-9 lg:py-7;
   border-color: var(--line);
@@ -735,8 +825,6 @@ input.visit-input {
 .photo-grid button { grid-column: span 2; min-height: clamp(17rem, 29vw, 24rem); }
 .photo-grid button:nth-child(4n+1), .photo-grid button:nth-child(4n) { grid-column: span 3; }
 .photo-grid button:only-child { max-width: 43rem; grid-column: 1 / -1; }
-.photo-preview { grid-template-columns: 1.4fr 1fr 1fr; }
-.photo-preview button:nth-child(n) { grid-column: span 1; min-height: clamp(14rem, 23vw, 19rem); }
 .photo-viewer {
   @apply m-auto h-dvh max-h-none w-screen max-w-none text-white;
   --accent: var(--mint);
@@ -776,10 +864,6 @@ html:has(.clinic dialog[open]) { overflow: hidden; }
   .category-tab { font-size: .8rem; padding-inline: .7rem; }
   .photo-grid { grid-template-columns: 1fr; gap: .8rem; }
   .photo-grid button:nth-child(n) { grid-column: auto; min-height: 16rem; }
-  .photo-preview { grid-template-columns: 1fr 1fr; }
-  .photo-preview button:first-child { grid-column: span 2; min-height: 13rem; }
-  .photo-preview button:not(:first-child) { min-height: 11rem; }
-  .photo-preview button span { font-size: .8rem; padding-inline: .5rem; }
 }
 @media (width < 23rem) {
   .hero-title { font-size: 2.1rem; }
@@ -791,12 +875,7 @@ html:has(.clinic dialog[open]) { overflow: hidden; }
   .hero-actions svg { display: none; }
 }
 .site-footer {
-  --footer-bg: var(--navy);
   font-size: .9375rem;
-}
-.dark .site-footer { --footer-bg: var(--mist); }
-.footer-visit {
-  background: linear-gradient(transparent 50%, var(--footer-bg) 50%);
 }
 .footer-panel {
   position: relative;
@@ -836,15 +915,6 @@ html:has(.clinic dialog[open]) { overflow: hidden; }
 .footer-detail p { color: var(--muted); max-width: 39ch; }
 .footer-detail bdi { color: var(--ink); }
 .footer-detail a { min-height: 2.25rem; }
-.footer-base {
-  --ink: white;
-  --muted: color-mix(in srgb, white 78%, var(--navy));
-  --accent: var(--mint);
-  --line: color-mix(in srgb, white 18%, transparent);
-  --surface: color-mix(in srgb, var(--mint) 8%, transparent);
-  color: var(--ink);
-  background: var(--footer-bg);
-}
 .footer-columns {
   display: grid;
   gap: 2rem;
@@ -873,7 +943,7 @@ html:has(.clinic dialog[open]) { overflow: hidden; }
   content: "";
   height: 2px;
   width: 1.5rem;
-  background: var(--mint);
+  background: var(--accent);
 }
 .footer-nav {
   display: grid;
@@ -887,7 +957,7 @@ html:has(.clinic dialog[open]) { overflow: hidden; }
   align-items: center;
   min-height: 2.5rem;
 }
-.footer-nav a[aria-current], .footer-base a:hover { color: var(--mint); }
+.footer-nav a[aria-current], .footer-base a:hover { color: var(--accent); }
 .footer-nav a:hover, .footer-contacts a:hover bdi { text-decoration: underline; text-underline-offset: .25em; }
 .footer-contacts { display: grid; gap: .875rem; font-style: normal; }
 .footer-contacts a {
@@ -905,7 +975,7 @@ html:has(.clinic dialog[open]) { overflow: hidden; }
   width: 2.5rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  color: var(--mint);
+  color: var(--accent);
   background: var(--surface);
 }
 .footer-contacts a > span:last-child {
@@ -913,15 +983,14 @@ html:has(.clinic dialog[open]) { overflow: hidden; }
   color: var(--muted);
   font-size: .8125rem;
 }
-.footer-contacts bdi { display: block; color: white; font-size: .9375rem; font-weight: 500; text-align: match-parent; }
+.footer-contacts bdi { display: block; color: var(--ink); font-size: .9375rem; font-weight: 500; text-align: match-parent; }
 .footer-contacts a[href^="mailto:"] bdi { font-size: .875rem; }
-.footer-contacts a:hover bdi { color: var(--mint); }
+.footer-contacts a:hover bdi { color: var(--accent); }
 .footer-legal {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .75rem 1.5rem;
-  border-top: 1px solid var(--line);
   padding-block: 1.125rem;
   font-size: .8125rem;
   color: var(--muted);
@@ -930,7 +999,7 @@ html:has(.clinic dialog[open]) { overflow: hidden; }
 .footer-legal .clinic-icon {
   background: var(--surface);
   border: 1px solid var(--line);
-  color: var(--mint);
+  color: var(--accent);
 }
 .footer-legal .clinic-icon:hover { background: var(--mint); color: var(--navy); }
 @media (width >= 40rem) {

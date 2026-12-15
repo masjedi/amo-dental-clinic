@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Menu, X, Phone, Mail, MapPin, ChevronLeft, ChevronRight, ArrowRight, Moon, Sun,
-  BadgeCheck, Building2, GraduationCap, Microscope, Languages, Clock, CalendarDays,
+  Languages, Clock, CalendarDays,
   ArrowUp, ArrowUpRight, Stethoscope, Users, ChevronDown, Images, Navigation, Pause, Play, Wallet, Plus, Minus, MapPinned,
 } from "lucide-react";
 import Dialog from "../resources/js/components/admin/Dialog";
 import { Heading as SectionHeading, Navigation as PageNavigation, Breadcrumbs } from "./PageElements";
 import Gallery from "./Gallery";
+import AboutProfile from "./AboutProfile";
 import { pageCopy } from "./pageCopy";
 import defaults from "../database/data/clinic-pages.json";
 import VisitRequest from "./VisitRequest";
@@ -192,6 +193,7 @@ export default function App({
   }];
   const aboutCopy = about?.copy[t.meta.code];
   const doctorName = aboutCopy?.doctorName ?? cardInfo.doctorName;
+  const portrait = about?.portrait ?? doctorImage;
   const contactCopy = contact?.copy[t.meta.code];
   const whatsapp = contact?.whatsapp ?? translations.en.cardInfo.whatsapp;
   const phone = contact?.phone ?? translations.en.cardInfo.phone2;
@@ -304,8 +306,9 @@ export default function App({
 
   return (
     <div className="clinic min-h-screen">
+      <div className="clinic-mesh" aria-hidden="true" />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[80] focus:bg-white focus:p-3 focus:text-[var(--navy)]">{ui.skip}</a>
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--surface)]"
+      <header className="sticky top-0 z-40"
         onKeyDown={(event) => {
           if (mobileOpen && event.key === "Escape") {
             setMobileOpen(false);
@@ -433,41 +436,20 @@ export default function App({
             badge: t.sections.servicesBadge, title: t.sections.servicesTitle,
             description: t.sections.servicesDescription, featuredText: t.sections.activeServiceCardText,
           }} />}
-        {(home || page === "about") && <section id="about" className={home ? "clinic-section soft-panel" : "pt-10 pb-16"}>
-          <div className={"clinic-wrap grid lg:gap-20 " + (home ? "gap-12 items-center lg:grid-cols-[0.8fr_1.2fr]" : "gap-8 items-start lg:grid-cols-[0.9fr_1.1fr]")}>
-            <div className={home ? "" : "lg:sticky lg:top-28"}>
+        {page === "about" && <AboutProfile copy={aboutCopy} translations={t} doctorName={doctorName}
+          portrait={portrait} primary={primary} onRequest={() => requestVisit()}
+          servicesHref={services.length ? servicePath + suffix : null} />}
+        {home && <section id="about" className="clinic-section">
+          <div className="clinic-wrap grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
               <ToothPhoto className="portrait-photo">
-                <img src={about?.portrait ?? doctorImage} alt={aboutCopy?.portraitAlt ?? doctorName}
-                  loading={home ? "lazy" : "eager"} />
+                <img src={portrait} alt={aboutCopy?.portraitAlt ?? doctorName} loading="lazy" />
               </ToothPhoto>
-              {!home && <div className="mt-12 text-center">
-                <p className="clinic-label justify-center">{aboutCopy?.dentistRole ?? ui.leadDentist}</p>
-                <h3 className="mt-1 text-2xl font-semibold">{doctorName}</h3>
-              </div>}
             </div>
             <div>
-              <SectionHeading main={!home} badge={aboutCopy?.badge ?? t.sections.aboutBadge} title={home ? doctorName : aboutCopy?.title ?? t.sections.aboutTitle}
+              <SectionHeading badge={aboutCopy?.badge ?? t.sections.aboutBadge} title={doctorName}
                 description={aboutCopy?.description ?? t.sections.aboutDescription} />
-              {home ? <a className="clinic-secondary mt-7" href={"/about" + suffix}>{aboutCopy?.title ?? t.sections.aboutTitle} <ArrowRight size={17} className="rtl:rotate-180" /></a> : <>
-              <p className="clinic-body mt-3">{aboutCopy?.biography ?? t.sections.leadDentistText}</p>
-              <dl className="my-6 divide-y divide-[var(--line)]">
-                {[
-                  [GraduationCap, aboutCopy?.education ?? cardInfo.education, aboutCopy?.educationSource ?? cardInfo.educationSource],
-                  [Microscope, aboutCopy?.specializationLabel ?? ui.specialization, aboutCopy?.specialization ?? cardInfo.specialization],
-                  [BadgeCheck, aboutCopy?.membershipLabel ?? ui.professionalMembership, aboutCopy?.membership ?? cardInfo.membership],
-                  [Building2, aboutCopy?.experienceLabel ?? ui.experience, aboutCopy?.experience ?? cardInfo.experience],
-                ].map(([icon, label, text], index) => {
-                  const Icon = icon;
-                  return (
-                    <div key={index} className="relative py-4 ps-9">
-                      <dt className="font-semibold"><Icon size={21} className="absolute start-0 top-4.5 text-[var(--accent)]" />{label}</dt>
-                      <dd className="clinic-body mt-1">{text}</dd>
-                    </div>
-                  );
-                })}
-              </dl>
-              <button className="clinic-primary" onClick={() => requestVisit()}><CalendarDays size={17} />{primary}</button>
-              </>}
+              <a className="clinic-secondary mt-7" href={"/about" + suffix}>{aboutCopy?.title ?? t.sections.aboutTitle} <ArrowRight size={17} className="rtl:rotate-180" /></a>
             </div>
           </div>
         </section>}
@@ -478,37 +460,32 @@ export default function App({
           </section>
         )}
         {["home", "about", "gallery"].includes(page) && <Gallery content={galleryData} language={language}
-          copy={copy} ui={ui} href={"/gallery" + suffix} page={page} />}
-        {(home || page === "about") && <section id="approach" className={"clinic-wrap clinic-section grid gap-9 " +
-          (home ? "home-care lg:grid-cols-[0.9fr_1.1fr] lg:gap-16" : "lg:grid-cols-[0.8fr_1.2fr] lg:gap-20")}>
-          <div className={home ? "home-approach" : undefined}>
+          copy={copy} ui={ui} href={"/gallery" + suffix} page={page} portrait={page === "about" ? portrait : null} />}
+        {(home || page === "about") && <section id="approach" className="clinic-wrap clinic-section home-care grid gap-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className={home ? "home-approach" : "about-approach"}>
             <SectionHeading badge={heroCopy?.featuredLabel ?? ui.featuredCare} title={heroCopy?.featuredTitle ?? ui.dentalExperience}
               description={home ? approachSummary(heroCopy, ui) : heroCopy?.featuredText ?? ui.dentalExperienceText} />
-            {home ? (
-              <div className="approach-actions">
-                <a className="clinic-primary" href={whatsappUrl} target="_blank" rel="noreferrer">
-                  <WhatsAppIcon className="size-[18px] shrink-0" />{ui.whatsappUs}
-                </a>
-                <ToothFamily />
-              </div>
-            ) : <p className="clinic-body mt-3">{ui.welcome}</p>}
+            {!home && <p className="clinic-body mt-3">{ui.welcome}</p>}
+            <div className="approach-actions">
+              <a className="clinic-primary" href={whatsappUrl} target="_blank" rel="noreferrer">
+                <WhatsAppIcon className="size-[18px] shrink-0" />{ui.whatsappUs}
+              </a>
+              {home && <ToothFamily />}
+            </div>
           </div>
-          <div className={home ? "home-questions" : undefined}>
-            {home ? <SectionHeading badge={ui.faq} title={ui.questions} />
-              : <h2 className="mb-3 text-2xl font-semibold">{ui.questions}</h2>}
+          <div className="home-questions">
+            <SectionHeading badge={ui.faq} title={ui.questions} />
             {ui.faqItems.map(([question, answer], index) => {
               const Icon = [CalendarDays, Stethoscope, Wallet][index];
               return (
                 <details key={question} className="group border-b border-[var(--line)]">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium">
-                    {home && Icon && <Icon className="question-icon" aria-hidden="true" />}
+                    {Icon && <Icon className="question-icon" aria-hidden="true" />}
                     {question}
-                    {home ? (
-                      <span className="question-toggle" aria-hidden="true">
-                        <Plus size={20} className="group-open:hidden" />
-                        <Minus size={20} className="hidden group-open:block" />
-                      </span>
-                    ) : <ChevronDown className="shrink-0 group-open:rotate-180" size={18} />}
+                    <span className="question-toggle" aria-hidden="true">
+                      <Plus size={20} className="group-open:hidden" />
+                      <Minus size={20} className="hidden group-open:block" />
+                    </span>
                   </summary>
                   <p className="clinic-body pb-5">{answer}</p>
                 </details>

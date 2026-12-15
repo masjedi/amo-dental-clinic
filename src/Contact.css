@@ -2,10 +2,6 @@
   position: relative;
   isolation: isolate;
   padding-block: clamp(2rem, 3.5vw, 3.75rem) clamp(4rem, 7vw, 7rem);
-  background: radial-gradient(ellipse 52% 66% at 82% 56%, var(--mist), transparent);
-}
-.contact-page:dir(rtl) {
-  background-image: radial-gradient(ellipse 52% 66% at 18% 56%, var(--mist), transparent);
 }
 .contact-curves {
   position: absolute;
@@ -14,6 +10,7 @@
   width: 100%;
   height: clamp(8rem, 19vw, 19rem);
   fill: var(--mint);
+  mask-image: linear-gradient(var(--mint) 60%, transparent);
   opacity: .1;
   pointer-events: none;
 }
