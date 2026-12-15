@@ -78,9 +78,9 @@ export default function Treatments({ services, selected, copy, ui, onRequest, hr
       {!home && services.length > 0 && (
         <div className="mb-9 flex flex-wrap-reverse items-center justify-between gap-5 border-b border-[var(--line)] pb-6">
           <Categories items={services} current={category} onChange={setCategory} copy={copy} />
-          <label className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 focus-within:border-[var(--accent)] sm:w-80">
+          <label className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 focus-within:border-[var(--accent)] focus-within:outline-2 focus-within:outline-[var(--accent)] sm:w-80">
             <Search size={19} className="shrink-0 text-[var(--accent)]" />
-            <input type="search" className="min-w-0 grow focus-visible:outline-none" aria-label={copy.search}
+            <input type="search" className="min-w-0 grow focus-visible:outline-none!" aria-label={copy.search}
               value={query} placeholder={copy.search} onChange={(event) => setQuery(event.target.value)} />
           </label>
         </div>
