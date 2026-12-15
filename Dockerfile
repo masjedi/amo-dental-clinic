@@ -39,12 +39,13 @@ WORKDIR /var/www/html
 ENV APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
-    DB_CONNECTION=mysql \
+    DB_CONNECTION=sqlite \
+    DB_DATABASE=/var/www/html/storage/database/database.sqlite \
     SESSION_DRIVER=file \
     CACHE_STORE=file \
     QUEUE_CONNECTION=sync
 
-RUN docker-php-ext-install pdo_mysql \
+RUN php -r 'exit(extension_loaded("pdo_sqlite") ? 0 : 1);' \
     && a2enmod rewrite \
     && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /etc/apache2/sites-available/000-default.conf \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
@@ -62,7 +63,7 @@ COPY routes/ ./routes/
 COPY public/index.php public/.htaccess ./public/
 COPY --from=laravel-assets /app/public/build/ ./public/build/
 
-RUN mkdir -p bootstrap/cache storage/app/private/clinic-media storage/app/public \
+RUN mkdir -p bootstrap/cache storage/database storage/app/private/clinic-media storage/app/public \
         storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs \
     && php artisan package:discover --no-ansi \
     && chown -R www-data:www-data bootstrap/cache storage

@@ -22,6 +22,7 @@ dist-ssr
 !/.env.example
 /auth.json
 /vendor/
+/database/*.sqlite*
 /public/build/
 /public/hot
 /public/storage

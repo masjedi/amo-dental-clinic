@@ -4,7 +4,9 @@ The clinic website uses React, Tailwind CSS, and Vite. Laravel serves the homepa
 
 ## Laravel setup
 
-Use PHP 8.3 or newer, Composer, Node.js 22.12+ on the Node 22 line or a newer supported LTS release, and npm. Create a dedicated MySQL or MariaDB database and fill in the `DB_*` values in `.env` before running the migration.
+Use PHP 8.3 or newer with PDO SQLite enabled, Composer, Node.js 22.12+ on the Node 22 line or a newer supported LTS release, and npm. Laravel uses `database/database.sqlite` when `DB_CONNECTION=sqlite` and `DB_DATABASE` is unset. The PHP process needs write access to the file and its directory.
+
+For a fresh installation, run the following commands. If you have an existing SQLite database, put it in place before running migrations and keep its original `APP_KEY` and private uploads.
 
 ```powershell
 composer install
@@ -14,12 +16,16 @@ if (-not (Test-Path .env)) {
     php artisan key:generate
 }
 npm run build:laravel
-# Set the DB_* values in .env before continuing.
+if (-not (Test-Path database/database.sqlite)) {
+    New-Item -ItemType File -Path database/database.sqlite
+}
 php artisan migrate
 php artisan serve
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The public homepage uses the existing content in `src/translations.js`.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The SQLite file is excluded from Git and Docker builds. Back it up together with `storage/app/private` while writes are paused.
+
+When switching another installation from MySQL, back up the original database and pause writes first. Migrations create default content in a new SQLite file. They do not transfer staff accounts, edits or publication history. Copy and verify the existing records, including their IDs and media references, before switching the app to the new file. Remove any old `DB_URL` and MySQL `DB_DATABASE` overrides and clear cached configuration if used.
 
 For frontend hot reload, run `npm run dev:laravel` in a second terminal and continue opening the Laravel URL.
 
@@ -33,25 +39,21 @@ docker build -t amo-dental-clinic:laravel .
 
 If your network uses a private certificate authority, supply a trusted PEM bundle at build time with `docker build --secret id=build_ca,src=path/to/ca-bundle.pem -t amo-dental-clinic:laravel .`. Only the dependency installation steps receive the bundle.
 
-Use runtime environment variables or a local, ignored `.env.docker` file. The following example assumes a dedicated MySQL or MariaDB database reachable from Docker Desktop on the host. For a database on a Docker network, attach both containers to that network and use the database service name as `DB_HOST`.
+Use runtime environment variables or a local, ignored `.env.docker` file. The image uses SQLite at `/var/www/html/storage/database/database.sqlite` by default.
 
 ```dotenv
 APP_URL=http://127.0.0.1:8080
 APP_KEY=
-DB_HOST=host.docker.internal
-DB_PORT=3306
-DB_DATABASE=sharifi_dental_clinic
-DB_USERNAME=sharifi_clinic_app
-DB_PASSWORD=
 ```
 
-Fill in the database credentials and keep the existing installation's `APP_KEY`. For a new installation, generate the key once with `docker run --rm amo-dental-clinic:laravel php artisan key:generate --show`. Set `APP_URL` to the actual public URL for deployment. Production mode and disabled debugging are the image defaults.
+Keep the existing installation's `APP_KEY`. For a new installation, generate the key once with `docker run --rm amo-dental-clinic:laravel php artisan key:generate --show`. Set `APP_URL` to the actual public URL for deployment. Production mode and disabled debugging are the image defaults.
 
-Check the target database before applying migrations. Building and starting the image never run migrations automatically.
+Use the same database volume for migrations and the web server. For a fresh installation the migration command creates the database. To keep existing data, restore a consistent SQLite backup as `database.sqlite` in the `clinic-database` volume first and make it writable by `www-data`. Building and starting the image never run migrations automatically.
 
 ```powershell
-docker run --rm --env-file .env.docker --user www-data amo-dental-clinic:laravel php artisan migrate --force
-docker run -d --name clinic-web --env-file .env.docker -p 127.0.0.1:8080:80 --mount type=volume,source=clinic-private,target=/var/www/html/storage/app/private amo-dental-clinic:laravel
+$databaseMount = 'type=volume,source=clinic-database,target=/var/www/html/storage/database'
+docker run --rm --env-file .env.docker --user www-data --mount $databaseMount amo-dental-clinic:laravel php artisan migrate --force
+docker run -d --name clinic-web --env-file .env.docker -p 127.0.0.1:8080:80 --mount $databaseMount --mount type=volume,source=clinic-private,target=/var/www/html/storage/app/private amo-dental-clinic:laravel
 ```
 
 Open [the homepage](http://127.0.0.1:8080/) or [staff login](http://127.0.0.1:8080/admin/login). On a fresh database, create the first staff account with `docker exec -it --user www-data clinic-web php artisan clinic:create-staff`. Reuse and back up the private volume together with the database. When moving an existing installation, copy its private uploads into the volume before switching traffic.
